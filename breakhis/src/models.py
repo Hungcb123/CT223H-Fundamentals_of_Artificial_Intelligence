@@ -28,7 +28,7 @@ except ImportError as exc:  # pragma: no cover
     ) from exc
 
 
-BackboneName = Literal["resnet50", "efficientnet_b3", "swin_tiny"]
+BackboneName = Literal["resnet50", "efficientnet_b3", "swin_tiny", "densenet121"]
 
 
 @dataclass
@@ -63,6 +63,13 @@ SPECS: dict[BackboneName, ModelSpec] = {
         mean=(0.485, 0.456, 0.406),
         std=(0.229, 0.224, 0.225),
         timm_name="swin_tiny_patch4_window7_224",
+    ),
+    "densenet121": ModelSpec(
+        name="densenet121",
+        input_size=224,
+        mean=(0.485, 0.456, 0.406),
+        std=(0.229, 0.224, 0.225),
+        timm_name="densenet121",
     ),
 }
 
@@ -133,4 +140,7 @@ def gradcam_target_layer(model: BreakHisClassifier, backbone: BackboneName) -> n
         # Swin's last block — note that activations are token-shaped (B, N, C),
         # so the Grad-CAM utility must handle the reshape.
         return body.layers[-1].blocks[-1].norm1
+    if backbone == "densenet121":
+        # timm's DenseNet keeps features under body.features.denseblockN
+        return body.features.denseblock4
     raise ValueError(f"No Grad-CAM target registered for {backbone!r}")
