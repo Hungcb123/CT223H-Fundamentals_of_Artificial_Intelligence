@@ -172,7 +172,8 @@ def _report(fused: dict[str, np.ndarray], labels: dict[str, int],
         [IDX_TO_BINARY[i] for i in range(2)] if task == "binary"
         else SUBTYPE_ORDER
     )
-    rep = classification_report(y, preds, target_names=target_names,
+    labels_order = list(range(len(target_names)))
+    rep = classification_report(y, preds, labels=labels_order, target_names=target_names,
                                 output_dict=True, zero_division=0)
     acc = float((preds == y).mean())
     macro_f1 = float(f1_score(y, preds, average="macro", zero_division=0))

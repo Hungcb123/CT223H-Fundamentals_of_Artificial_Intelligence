@@ -230,6 +230,16 @@ def _run_epoch(model, loader, *, optimizer, scaler, device, train: bool):
     return total_loss / max(1, total_n), img_acc, pat_acc
 
 
+def _save_checkpoint(checkpoint: dict, path: Path) -> None:
+    """Keep the previous checkpoint intact if a write is interrupted."""
+    pending = path.with_name(path.name + ".pending")
+    try:
+        torch.save(checkpoint, pending)
+        os.replace(pending, path)
+    finally:
+        pending.unlink(missing_ok=True)
+
+
 def train(cfg: TrainConfig) -> dict:
     out_dir = Path(cfg.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -301,7 +311,7 @@ def train(cfg: TrainConfig) -> dict:
         if va_pat > best_pat_acc:
             best_pat_acc = va_pat
             patience = 0
-            torch.save({
+            _save_checkpoint({
                 "state_dict": model.state_dict(),
                 "config": asdict(cfg),
                 "spec": asdict(spec),
@@ -311,13 +321,9 @@ def train(cfg: TrainConfig) -> dict:
             print(f"  --> Đã lưu best.pt (val_pat_acc={best_pat_acc:.4f})")
         else:
             patience += 1
-            if patience >= cfg.early_stop_patience:
-                print(f"[train] early stopping at epoch {epoch} "
-                      f"(best val pat_acc={best_pat_acc:.3f})")
-                break
 
         # Luôn tự động lưu checkpoint của epoch gần nhất và cập nhật history.csv
-        torch.save({
+        _save_checkpoint({
             "state_dict": model.state_dict(),
             "config": asdict(cfg),
             "spec": asdict(spec),
@@ -326,6 +332,10 @@ def train(cfg: TrainConfig) -> dict:
             "epoch": epoch,
         }, out_dir / "last.pt")
         pd.DataFrame(history).to_csv(out_dir / "history.csv", index=False)
+        if patience >= cfg.early_stop_patience:
+            print(f"[train] early stopping at epoch {epoch} "
+                  f"(best val pat_acc={best_pat_acc:.3f})")
+            break
 
     # Final test eval with the best checkpoint.
     ckpt = torch.load(best_path, map_location=device)

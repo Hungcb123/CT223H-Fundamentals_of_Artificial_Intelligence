@@ -65,11 +65,12 @@ def image_level_report(probs, labels, *, task: str) -> dict:
         [IDX_TO_BINARY[i] for i in range(2)] if task == "binary"
         else SUBTYPE_ORDER
     )
+    labels_order = list(range(len(target_names)))
     report = classification_report(
-        labels, preds, target_names=target_names,
+        labels, preds, labels=labels_order, target_names=target_names,
         output_dict=True, zero_division=0,
     )
-    cm = confusion_matrix(labels, preds, labels=list(range(len(target_names))))
+    cm = confusion_matrix(labels, preds, labels=labels_order)
     return {
         "accuracy": float((preds == labels).mean()),
         "macro_f1": float(f1_score(labels, preds, average="macro", zero_division=0)),
@@ -96,12 +97,13 @@ def patient_level_report(probs, labels, metas, *, task: str) -> dict:
         [IDX_TO_BINARY[i] for i in range(2)] if task == "binary"
         else SUBTYPE_ORDER
     )
+    labels_order = list(range(len(target_names)))
     report = classification_report(
-        pat_labels, pat_preds, target_names=target_names,
+        pat_labels, pat_preds, labels=labels_order, target_names=target_names,
         output_dict=True, zero_division=0,
     )
     cm = confusion_matrix(pat_labels, pat_preds,
-                          labels=list(range(len(target_names))))
+                          labels=labels_order)
     return {
         "n_patients": len(pids),
         "accuracy": float((pat_preds == pat_labels).mean()),
@@ -146,6 +148,7 @@ def evaluate_checkpoint(
     data_root: str | None = None,
     split: str = "test",
     out_dir: str | Path | None = None,
+    batch_size: int | None = None,
 ) -> dict:
     """Load a checkpoint and produce the full evaluation table."""
     ckpt = torch.load(checkpoint_path, map_location="cpu")
@@ -177,7 +180,7 @@ def evaluate_checkpoint(
         stain_normalizer=stain_norm,
         return_meta=True,
     )
-    loader = DataLoader(ds, batch_size=cfg.batch_size, shuffle=False,
+    loader = DataLoader(ds, batch_size=batch_size or cfg.batch_size, shuffle=False,
                         num_workers=cfg.num_workers, pin_memory=True,
                         collate_fn=_collate)
 
