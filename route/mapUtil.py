@@ -4,9 +4,6 @@ from dataclasses import dataclass
 from math import asin, cos, radians, sin, sqrt
 from typing import Dict, List, Optional, Set, Tuple
 
-import osmium
-from osmium import osm
-
 # Constants
 RADIUS_EARTH = 6371000  # Radius of earth in meters (~ equivalent to 3956 miles).
 UNIT_DELTA = 0.00001    # Denotes the change in latitude/longitude (in degrees) that
@@ -283,6 +280,9 @@ def readMap(osmPath: str) -> CityMap:
     :param osmPath: Path to `.pbf` file defining a set of locations and connections.
     :return An initialized CityMap object, built using the OpenStreetMaps data.
     """
+    import osmium
+    from osmium import osm
+
     # Note :: `osmium` defines a nice class called `SimpleHandler` to facilitate
     # reading `.pbf` files.
     #   > You can read more about this class/functionality here:

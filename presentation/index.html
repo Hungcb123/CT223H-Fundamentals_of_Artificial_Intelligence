@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Trình bày ba dự án CT223H với demo BreaKHis, Route Planning và From Language to Logic.">
+  <title>CT223H · Trình bày đồ án</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/questions.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/question-ui.js" defer></script>
+  <script src="/breast-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <aside class="sidebar">
+    <a class="brand" href="#tong-quan">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span><strong>CT223H</strong><small>Nền tảng trí tuệ nhân tạo</small></span>
+    </a>
+    <nav aria-label="Nội dung trình bày">
+      <a data-page="tong-quan" href="#tong-quan"><span class="nav-index" aria-hidden="true">⌂</span>Tổng quan</a>
+      <p class="nav-label">Ba project</p>
+      <a class="pink" data-page="breakhis" href="#breakhis"><span class="nav-index" aria-hidden="true">01</span>BreaKHis</a>
+      <a class="blue" data-page="route" href="#route"><span class="nav-index" aria-hidden="true">02</span>Route Planning</a>
+      <a class="gold" data-page="logic" href="#logic"><span class="nav-index" aria-hidden="true">03</span>Logic</a>
+    </nav>
+  </aside>
+  <div class="workspace">
+    <main id="main" tabindex="-1">
+      <article id="tong-quan" class="page">
+        <div class="hero">
+          <div class="hero-content">
+            <p class="eyebrow"><span class="rule"></span> ĐỒ ÁN CT223H</p>
+            <h1>Nền tảng<br>trí tuệ nhân tạo</h1>
+            <p>Phân loại ảnh mô bệnh học, tìm đường trên đồ thị và suy luận từ ngôn ngữ tự nhiên.</p>
+          </div>
+          <div class="hero-map" aria-hidden="true">
+            <canvas id="overview-map"></canvas>
+            <span class="map-credit">Bản đồ Stanford · © OpenStreetMap contributors</span>
+          </div>
+        </div>
+        <section id="knowledge" class="knowledge" aria-labelledby="knowledge-title">
+          <h2 id="knowledge-title" class="overview-heading">Kiến thức đã học</h2>
+          <div class="knowledge-grid">
+            <div><h3>Học máy và thị giác máy tính</h3><ul><li>Chia dữ liệu và đánh giá theo bệnh nhân</li><li>Học chuyển giao, fine-tuning và Grad-CAM</li></ul></div>
+            <div><h3>Mô hình hóa và tìm kiếm</h3><ul><li>Trạng thái, chi phí và ràng buộc waypoint</li><li>UCS, A* và heuristic nhất quán</li></ul></div>
+            <div><h3>Biểu diễn tri thức và suy luận</h3><ul><li>Logic mệnh đề và logic vị từ</li><li>Kiểm tra mô hình, phân tích ngữ nghĩa và khả năng giải thích</li></ul></div>
+          </div>
+        </section>
+        <section aria-labelledby="projects-title">
+          <h2 id="projects-title" class="overview-heading">Ba project</h2>
+          <div class="project-grid">
+            <a class="project-card pink" href="#breakhis">
+              <h3>BreaKHis</h3>
+              <p>Phân loại ảnh mô bệnh học vú và trực quan hóa bằng Grad-CAM.</p>
+            </a>
+            <a class="project-card blue" href="#route">
+              <h3>Route Planning</h3>
+              <p>So sánh UCS và A* khi tìm đường trên bản đồ Stanford.</p>
+            </a>
+            <a class="project-card gold" href="#logic">
+              <h3>Logic</h3>
+              <p>Chuyển câu tiếng Anh thành công thức để truy vấn cơ sở tri thức.</p>
+            </a>
+          </div>
+        </section>
+      </article>
+
+      <article id="breakhis" class="page pink" hidden>
+        <header class="project-heading">
+          <div><p class="eyebrow"><span class="rule"></span> 01 · HỌC SÂU</p><h1>BreaKHis</h1><p>Phân loại ảnh mô bệnh học vú thành lành tính hoặc ác tính.</p></div>
+          <div class="heading-actions"><button class="button primary" type="button" data-scroll="breast-model-results">Bảng so sánh mô hình</button><a class="button secondary" href="/reports/breakhis/">Báo cáo thực nghiệm</a></div>
+        </header>
+        <div class="section-grid">
+          <section class="panel summary">
+            <h2>Nhóm đã làm</h2>
+            <ul class="work-list">
+              <li>Chia train, validation và test theo bệnh nhân để các ảnh của một người nằm cùng một tập.</li>
+              <li>Thử nghiệm 10 kiến trúc, chọn 5 để so sánh Warmup và Gradual Unfreezing qua 10 lượt huấn luyện.</li>
+              <li>Đánh giá theo ảnh và theo bệnh nhân bằng trung bình xác suất.</li>
+            </ul>
+          </section>
+          <section class="panel metric-panel">
+            <h2>Kết quả tốt nhất trong nhóm 5</h2>
+            <div class="metrics">
+              <div><strong>88,07<span>%</span></strong><span>Accuracy ảnh</span></div>
+              <div><strong>92,31<span>%</span></strong><span>Accuracy bệnh nhân</span></div>
+            </div>
+            <p>ConvNeXt-Tiny Warmup · 1.282 ảnh test · đúng 12/13 bệnh nhân</p>
+          </section>
+        </div>
+        <section id="breast-model-results" class="panel demo-panel model-results" aria-labelledby="breast-model-results-title">
+          <div class="section-heading demo-heading">
+            <div><p class="eyebrow">THỰC NGHIỆM PHÂN LOẠI NHỊ PHÂN</p><h2 id="breast-model-results-title">So sánh 5 kiến trúc trên tập test</h2></div>
+          </div>
+          <p class="demo-description">Mỗi kiến trúc có một lượt Warmup và một lượt Gradual Unfreezing. Tập kiểm thử gồm 1.282 ảnh của 13 bệnh nhân.</p>
+          <div class="switcher" role="group" aria-label="Chỉ số so sánh">
+            <button type="button" data-model-metric="patient" aria-pressed="true">Accuracy bệnh nhân</button>
+            <button type="button" data-model-metric="image" aria-pressed="false">Accuracy ảnh</button>
+            <button type="button" data-model-metric="loss" aria-pressed="false">Test loss</button>
+          </div>
+          <div id="breast-model-comparison" aria-live="polite"><p>Đang tải bảng so sánh…</p></div>
+          <p id="breast-comparison-note" class="source-note"></p>
+          <details class="question-disclosure">
+            <summary>Toàn bộ 10 kiến trúc và kết quả baseline</summary>
+            <div class="model-scope">
+              <p><strong>Khảo sát 8 kiến trúc:</strong> CAFormer-S18, ConvNeXt-Tiny, Swin-Tiny, EVA02-Tiny, DeiT III-Small, MaxViT-Tiny, ConvNeXt V2-Tiny và ResNet-50.</p>
+              <p><strong>Hai kiến trúc bổ sung:</strong> EfficientNet-B3 ở baseline và MobileNetV4-Medium ở nhóm so sánh 5 kiến trúc.</p>
+              <p><strong>Baseline:</strong> 2 kiến trúc × 2 bài toán, tạo 4 checkpoint. Bảng dưới dùng tập test tương ứng của mỗi bài toán.</p>
+              <div id="breast-baseline-comparison"></div>
+            </div>
+          </details>
+          <p class="source-note">Gradual Unfreezing dùng lịch legacy cho bốn kiến trúc và complete_v1 cho ResNet-50. <a href="/figures/breakhis.png" target="_blank" rel="noopener">Xem biểu đồ thực nghiệm</a>.</p>
+        </section>
+        <section class="panel demo-panel" aria-labelledby="live-breast-title">
+          <div class="section-heading demo-heading">
+            <div><p class="eyebrow">DEMO · PHÂN LOẠI ẢNH</p><h2 id="live-breast-title">Ảnh H&amp;E và Grad-CAM</h2></div>
+          </div>
+          <p class="demo-description">Chọn ảnh mẫu của bộ BreaKHis hoặc tải ảnh của bạn. Xem xác suất các lớp và vùng ảnh ảnh hưởng đến dự đoán.</p>
+          <div class="demo-fields breast-inference-fields">
+            <label>Checkpoint ResNet-50<select id="breast-live-model"><option value="binary">Nhị phân · lành tính / ác tính</option><option value="subtype">Đa lớp · 8 loại mô</option></select></label>
+            <label>Ảnh mẫu<select id="breast-live-sample" disabled><option>Đang tải…</option></select></label>
+            <label>Ảnh tải lên (PNG hoặc JPEG)<input id="breast-upload" type="file" accept="image/png,image/jpeg"></label>
+          </div>
+          <div class="breast-live-grid">
+            <figure><img id="breast-original" alt="Ảnh mô bệnh học được đưa vào mô hình" hidden><p id="breast-original-empty" class="empty-preview">Chọn ảnh để xem</p><figcaption>Ảnh H&amp;E <span id="breast-known-label"></span></figcaption></figure>
+            <figure><img id="breast-cam" alt="Ảnh mô bệnh học phủ vùng kích hoạt Grad-CAM" hidden><p id="breast-cam-empty" class="empty-preview">Chạy mô hình để tạo Grad-CAM</p><figcaption>Grad-CAM của lớp dự đoán</figcaption></figure>
+            <div class="score-panel"><h3>Xác suất theo lớp</h3><div id="breast-scores" role="status"></div></div>
+          </div>
+          <button class="button primary" id="run-breast-live" type="button" disabled>Chạy phân loại ảnh</button>
+        </section>
+        <section class="panel demo-panel" aria-labelledby="breast-demo-title">
+          <div class="section-heading demo-heading">
+            <div><p class="eyebrow">DEMO · DỰ ĐOÁN ĐÃ LƯU</p><h2 id="breast-demo-title">Từ nhiều ảnh đến một dự đoán</h2></div>
+          </div>
+          <p class="demo-description">Chọn một ca test đã ẩn mã và xem xác suất ác tính thay đổi giữa các ảnh. Demo dùng hai mô hình baseline.</p>
+          <div class="demo-fields">
+            <label>Mô hình<select id="breast-model"><option value="efficientnet_b3">EfficientNet-B3</option><option value="resnet50">ResNet-50</option></select></label>
+            <label>Ca test<select id="breast-case" disabled><option>Đang tải…</option></select></label>
+            <label>Độ phóng đại<select id="breast-mag"><option value="all">Tất cả</option><option value="40">40×</option><option value="100">100×</option><option value="200">200×</option><option value="400">400×</option></select></label>
+          </div>
+          <div class="breast-output">
+            <div class="chart-area">
+              <div class="output-heading"><strong>Phân bố xác suất ác tính</strong><span id="breast-count"></span></div>
+              <canvas id="breast-chart" role="img" aria-label="Biểu đồ xác suất ác tính theo ảnh"></canvas>
+              <div class="scale"><span>0%</span><span>Ngưỡng 50%</span><span>100%</span></div>
+              <p class="chart-caption">Chiều cao cột thể hiện số ảnh trong mỗi khoảng xác suất.</p>
+            </div>
+            <div class="prediction" id="breast-prediction" role="status"></div>
+          </div>
+          <p class="source-note">Nguồn demo là các tệp dự đoán trên tập test của hai mô hình baseline. Tập test có 13 bệnh nhân.</p>
+        </section>
+        <details class="notes">
+          <summary>Gợi ý lời dẫn</summary>
+          <ol><li>Nêu bài toán nhị phân và giải thích vì sao chia dữ liệu theo bệnh nhân.</li><li>Mô tả Warmup mở toàn bộ backbone sau vài epoch, còn Gradual Unfreezing mở lần lượt từng nhóm lớp.</li><li>Chạy một ảnh mẫu và giải thích Grad-CAM là bản đồ vùng ảnh ảnh hưởng đến dự đoán. Sau đó đổi ca ở demo cấp bệnh nhân.</li><li>Nêu kết quả ConvNeXt-Tiny Warmup và lưu ý mỗi bệnh nhân chiếm khoảng 7,69 điểm phần trăm trên tập test.</li></ol>
+          <a href="/figures/breakhis.png" target="_blank" rel="noopener">Xem biểu đồ so sánh 5 mô hình</a>
+        </details>
+      </article>
+
+      <article id="route" class="page blue" hidden>
+        <header class="project-heading">
+          <div><p class="eyebrow"><span class="rule"></span> 02 · TÌM KIẾM</p><h1>Route Planning</h1><p>Tìm đường ngắn nhất trên bản đồ Stanford, có thể yêu cầu ghé một hoặc nhiều điểm.</p></div>
+          <div class="heading-actions"><button class="button primary" type="button" data-scroll="route-questions">Xem toàn bộ câu hỏi</button><a class="button secondary" href="/reports/route.pdf" target="_blank" rel="noopener">Báo cáo PDF</a></div>
+        </header>
+        <div class="section-grid">
+          <section class="panel summary">
+            <h2>Nhóm đã làm</h2>
+            <ul class="work-list">
+              <li>Mô hình hóa đích theo tag và lưu các waypoint còn lại trong trạng thái.</li>
+              <li>Cài đặt A* thông qua phép biến đổi chi phí về UCS.</li>
+              <li>So sánh StraightLine và NoWaypoints theo từng kịch bản.</li>
+            </ul>
+          </section>
+          <section class="panel metric-panel">
+            <h2>Kịch bản ghé cả hai waypoint</h2>
+            <div class="metrics">
+              <div><strong>12.209</strong><span>Trạng thái với UCS</span></div>
+              <div><strong>2.692</strong><span>Trạng thái với A*</span></div>
+            </div>
+            <p>Cùng chi phí tuyến đường 1.274,26 m trong thực nghiệm của nhóm.</p>
+          </section>
+        </div>
+        <section id="route-questions" class="panel demo-panel question-bank" aria-labelledby="route-questions-title">
+          <div class="section-heading demo-heading"><div><p class="eyebrow">STANFORD CS221</p><h2 id="route-questions-title">Câu hỏi, đáp án và minh họa</h2></div></div>
+          <div id="route-task-list"></div>
+        </section>
+        <section class="panel demo-panel" aria-labelledby="route-demo-title">
+          <div class="section-heading demo-heading">
+            <div><p class="eyebrow">DEMO · TÌM ĐƯỜNG TRỰC TIẾP</p><h2 id="route-demo-title">Gates Building đến Hoover Tower</h2></div>
+            <button class="button primary" type="button" id="run-route">Tìm đường</button>
+          </div>
+          <div class="route-controls">
+            <fieldset>
+              <legend>Điểm phải ghé</legend>
+              <label class="check"><input type="checkbox" name="waypoint" value="oval" checked> The Oval</label>
+              <label class="check"><input type="checkbox" name="waypoint" value="memorial_church" checked> Memorial Church</label>
+            </fieldset>
+            <fieldset>
+              <legend>Hiển thị trên bản đồ</legend>
+              <label class="check"><input type="radio" name="algorithm" value="ucs"> UCS</label>
+              <label class="check"><input type="radio" name="algorithm" value="astar" checked> A*</label>
+              <label class="check"><input type="checkbox" id="explored" checked> Điểm đã duyệt</label>
+            </fieldset>
+          </div>
+          <div class="route-visual">
+            <canvas id="route-map" role="img" aria-label="Bản đồ đồ thị Stanford và tuyến đường được tìm thấy"></canvas>
+            <span class="map-credit">© OpenStreetMap contributors</span>
+          </div>
+          <div id="route-result" class="route-result" role="status"></div>
+        </section>
+        <details class="notes">
+          <summary>Gợi ý lời dẫn</summary>
+          <ol><li>Mỗi vị trí là một nút, mỗi lối đi là một cạnh có chi phí theo mét. Điều kiện đến đích dựa trên tag.</li><li>Khi có waypoint, cùng một vị trí có thể ứng với nhiều trạng thái tùy các điểm còn phải ghé.</li><li>Mở câu 2b và 3c để chạy các tuyến từ báo cáo, sau đó mở 4c để so sánh UCS/A*.</li><li>So sánh chi phí và số trạng thái. NoWaypoints ước lượng quãng đường tới đích khi bỏ ràng buộc ghé điểm.</li></ol>
+          <a href="https://stanford-cs221.github.io/spring2025/assignments/route/index.html" target="_blank" rel="noopener">Đề bài Stanford CS221</a>
+        </details>
+      </article>
+
+      <article id="logic" class="page gold" hidden>
+        <header class="project-heading">
+          <div><p class="eyebrow"><span class="rule"></span> 03 · SUY LUẬN</p><h1>Logic</h1><p>Chuyển câu tiếng Anh thành công thức và truy vấn trên cơ sở tri thức.</p></div>
+          <div class="heading-actions"><button class="button primary" type="button" data-scroll="logic-questions">Xem toàn bộ câu hỏi</button><a class="button secondary" href="/reports/logic.pdf" target="_blank" rel="noopener">Báo cáo PDF</a></div>
+        </header>
+        <div class="section-grid">
+          <section class="panel summary">
+            <h2>Nhóm đã làm</h2>
+            <ul class="work-list">
+              <li>Biểu diễn câu bằng logic mệnh đề và logic vị từ bậc nhất.</li>
+              <li>Mã hóa Liar Puzzle và bài toán số chẵn/lẻ để suy luận.</li>
+              <li>Thêm ba luật phân tích ngữ nghĩa cho các mẫu câu tiếng Anh.</li>
+            </ul>
+          </section>
+          <section class="panel metric-panel">
+            <h2>Kết quả grader lập trình</h2>
+            <div class="metrics">
+              <div><strong>30<span>/30</span></strong><span>Điểm lập trình</span></div>
+              <div><strong>6<span>/6</span></strong><span>Điểm thưởng</span></div>
+            </div>
+            <p>Kết quả chạy lại từ mã nguồn của nhóm. Phần viết được chấm riêng.</p>
+          </section>
+        </div>
+        <section id="logic-questions" class="panel demo-panel question-bank" aria-labelledby="logic-questions-title">
+          <div class="section-heading demo-heading"><div><p class="eyebrow">STANFORD CS221</p><h2 id="logic-questions-title">Câu hỏi, đáp án và minh họa</h2></div></div>
+          <div id="logic-task-list"></div>
+        </section>
+        <section class="panel demo-panel" aria-labelledby="logic-demo-title">
+          <div class="section-heading demo-heading">
+            <div><p class="eyebrow">DEMO · SUY LUẬN TRỰC TIẾP</p><h2 id="logic-demo-title">Truy vấn cơ sở tri thức</h2></div>
+          </div>
+          <div class="switcher" role="group" aria-label="Kịch bản Logic">
+            <button type="button" data-logic="liar" aria-pressed="true">Ai làm sập máy chủ?</button>
+            <button type="button" data-logic="semantic" aria-pressed="false">Từ câu đến công thức</button>
+          </div>
+          <div id="liar-pane">
+            <p class="demo-description">Có đúng một người nói thật và đúng một người làm sập máy chủ. Kiểm tra truy vấn <code>CrashedServer($x)</code>.</p>
+            <dl class="suspect-statements">
+              <div><dt>Mark</dt><dd>“Không phải tôi.”</dd></div>
+              <div><dt>John</dt><dd>“Là Nicole.”</dd></div>
+              <div><dt>Nicole</dt><dd>“Không phải tôi, là Susan.”</dd></div>
+              <div><dt>Susan</dt><dd>“Nicole nói dối.”</dd></div>
+            </dl>
+            <button class="button primary" id="run-liar" type="button">Chạy suy luận</button>
+            <div class="logic-output" id="liar-result" role="status"></div>
+          </div>
+          <div id="semantic-pane" hidden>
+            <p class="demo-description">Hỏi cùng một câu khi chưa đủ và khi đã đủ tiền đề để thấy kết quả suy luận thay đổi.</p>
+            <label class="logic-premises">Tiền đề trong cơ sở tri thức
+              <select id="semantic-steps"><option value="0">Không có tiền đề</option><option value="1" selected>Chỉ thêm tiền đề thứ nhất</option><option value="2">Thêm cả hai tiền đề</option></select>
+            </label>
+            <ol class="premises"><li>Every person likes some cat.</li><li>Every cat is a mammal.</li></ol>
+            <p>Câu hỏi <code>Every person likes some mammal?</code></p>
+            <button class="button primary" id="run-semantic" type="button">Chạy truy vấn</button>
+            <div class="logic-output" id="semantic-result" role="status"></div>
+          </div>
+        </section>
+        <details class="notes">
+          <summary>Gợi ý lời dẫn</summary>
+          <ol><li>Phân biệt logic mệnh đề với logic vị từ có biến, lượng từ và quan hệ.</li><li>Đọc bốn lời khai và hai ràng buộc. Chạy truy vấn và giải thích vì sao người nói thật và người làm sập máy chủ là hai vai trò riêng.</li><li>Chạy kịch bản ngôn ngữ với một tiền đề rồi với hai tiền đề. Chỉ công thức được parser trả về.</li><li>Nêu kết quả grader và nhắc rằng bộ ngữ pháp hỗ trợ các mẫu câu đã cài đặt.</li></ol>
+          <a href="https://stanford-cs221.github.io/spring2025/assignments/logic/index.html" target="_blank" rel="noopener">Đề bài Stanford CS221</a>
+        </details>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

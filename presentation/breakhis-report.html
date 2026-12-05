@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Báo cáo thực nghiệm BreaKHis · CT223H</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="report-page pink">
+  <main class="report-shell">
+    <header class="report-heading">
+      <a class="button secondary" href="/#breakhis">Về BreaKHis</a>
+      <h1 id="ho-so-thuc-nghiem-breakhis-tu-au-en-cuoi">Hồ sơ thực nghiệm BreaKHis từ đầu đến cuối</h1>
+    </header>
+    <div class="report-layout">
+      <nav class="report-index" aria-label="Mục lục báo cáo">
+        <strong>Mục lục</strong>
+        <ul>
+<li><a href="#muc-tieu-va-pham-vi">1. Mục tiêu và phạm vi</a></li>
+<li><a href="#du-lieu-va-cach-chia-tap">2. Dữ liệu và cách chia tập</a></li>
+<li><a href="#pipeline-huan-luyen-va-anh-gia">3. Pipeline huấn luyện và đánh giá</a></li>
+<li><a href="#ot-baseline-bon-checkpoint">4. Đợt baseline: bốn checkpoint</a></li>
+<li><a href="#khao-sat-8-va-lua-chon-nhom-5">5. Khảo sát 8 và lựa chọn nhóm 5</a></li>
+<li><a href="#chien-luoc-warmup">6. Chiến lược Warmup</a></li>
+<li><a href="#chien-luoc-gradual-unfreezing">7. Chiến lược Gradual Unfreezing</a></li>
+<li><a href="#oi-chieu-ket-qua-hai-chien-luoc">8. Đối chiếu kết quả hai chiến lược</a></li>
+<li><a href="#thao-luan-gioi-han-va-ket-luan-thuc-nghiem">9. Thảo luận, giới hạn và kết luận thực nghiệm</a></li>
+<li><a href="#nguon-so-lieu-va-tai-lieu-e-viet-bao-cao">10. Nguồn số liệu và tài liệu để viết báo cáo</a></li>
+        </ul>
+      </nav>
+      <article class="report-content" aria-label="Nội dung báo cáo BreaKHis">
+<h2 id="muc-tieu-va-pham-vi">1. Mục tiêu và phạm vi</h2>
+<p>Nghiên cứu phân loại ảnh mô bệnh học tuyến vú BreaKHis bằng học chuyển giao.
+Quá trình gồm baseline binary/subtype, khảo sát 8 kiến trúc, lựa chọn 5 kiến trúc
+và so sánh Warmup với Gradual Unfreezing trên bài toán nhị phân. Đây là hồ sơ
+số liệu và nội dung để nhóm soạn báo cáo môn CT223H; chưa phải bản thảo có thông
+tin thành viên, giảng viên, mẫu trình bày hoặc lịch sử phân công của nhóm.</p>
+<p>Các mốc là thứ tự thực nghiệm, không suy ra ngày chạy từng run từ ngày tải file.</p>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Giai đoạn</th>
+<th>Nội dung</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Baseline</td>
+<td>ResNet-50/EfficientNet-B3 × binary/subtype: 4 checkpoint</td>
+<td>Eval JSON, dự đoán NPZ</td>
+</tr>
+<tr>
+<td>Khảo sát</td>
+<td>8 kiến trúc; các run EVA02/ConvNeXt V2 không phải kiến trúc mới</td>
+<td>Biểu đồ gốc, ghi chép validation làm tròn</td>
+</tr>
+<tr>
+<td>Rút gọn</td>
+<td>ConvNeXt, CAFormer, MobileNetV4, EVA02, ResNet</td>
+<td>5 bộ summary/history Warmup</td>
+</tr>
+<tr>
+<td>Gradual</td>
+<td>4 run legacy và ResNet complete_v1</td>
+<td>5 bộ summary/history/schedule</td>
+</tr>
+<tr>
+<td>So sánh</td>
+<td>10 lượt, đủ ma trận 5 × 2</td>
+<td>Bảng CSV và biểu đồ tạo từ JSON/log</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="du-lieu-va-cach-chia-tap">2. Dữ liệu và cách chia tập</h2>
+<p>Bản dùng trong repo gồm 7.909 ảnh, 81 bệnh nhân, ảnh gốc RGB 700 × 460; bốn mức
+phóng đại 40X/100X/200X/400X. Binary dùng benign/malignant. Subtype gồm A, F, PT,
+TA, DC, LC, MC, PC. Binary và subtype được đánh giá như hai bài toán riêng.</p>
+<p>Phân chia theo patient_id year-slide_id trong filename; ảnh các độ phóng đại
+cùng bệnh nhân thuộc cùng fold. Bộ tham chiếu lưu trong parquet:</p>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Tập</th>
+<th>Ảnh</th>
+<th>Bệnh nhân</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Train</td>
+<td>5336</td>
+<td>56</td>
+</tr>
+<tr>
+<td>Validation</td>
+<td>1291</td>
+<td>12</td>
+</tr>
+<tr>
+<td>Test</td>
+<td>1282</td>
+<td>13</td>
+</tr>
+</tbody>
+</table></div>
+<p>Đã đối chiếu toàn bộ filename/fold của ResNet gradual với parquet EVA02 Warmup:
+khớp 7.909 dòng, không có bệnh nhân giao nhau giữa các tập. Các run khác thiếu
+parquet riêng không được đánh dấu là đã kiểm chứng trực tiếp split của run đó.
+Bảng kiểm tra nằm ở <a href="bang_so_lieu/split_audit.csv">split_audit.csv</a>.
+GroupShuffleSplit theo bệnh nhân không bảo đảm phân tầng nhãn; do đó không gọi
+cách chia của code là stratified chỉ vì truyền nhãn vào hàm split.</p>
+<h2 id="pipeline-huan-luyen-va-anh-gia">3. Pipeline huấn luyện và đánh giá</h2>
+<p>Khởi tạo backbone qua timm bằng trọng số ImageNet, thay head nhị phân/8 lớp.
+Trong nhóm 5 × 2, ảnh đầu vào dùng cấu hình của model factory; augment theo
+train_transform: resize/pad/crop, lật, xoay, affine nhẹ, color/stain jitter tùy
+phiên bản thư viện, Gaussian blur và normalize. Eval dùng resize/pad/center crop.
+Các lượt nhóm 5 không bật Macenko. WeightedRandomSampler chỉ áp dụng trên train;
+validation và test không shuffle. Dùng cross-entropy, AdamW, cosine và AMP khi có GPU.</p>
+<p>Chọn <code>best.pt</code> theo validation patient accuracy, rồi validation loss khi hòa.
+Test chỉ đánh giá checkpoint đã chọn; không dùng test để chọn epoch. Accuracy
+ảnh tính theo nhãn argmax của mỗi ảnh. Accuracy bệnh nhân tính từ argmax trung
+bình xác suất các ảnh của người đó. Hai đại lượng không thể hoán đổi.</p>
+<h2 id="ot-baseline-bon-checkpoint">4. Đợt baseline: bốn checkpoint</h2>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Checkpoint</th>
+<th>Image acc</th>
+<th>Patient acc</th>
+<th>Image macro F1</th>
+<th>Patient macro F1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>efficientnet_b3_binary_all</td>
+<td>84.09%</td>
+<td>92.31%</td>
+<td>79.62%</td>
+<td>90.23%</td>
+</tr>
+<tr>
+<td>efficientnet_b3_subtype_all</td>
+<td>31.28%</td>
+<td>38.46%</td>
+<td>19.60%</td>
+<td>20.95%</td>
+</tr>
+<tr>
+<td>resnet50_binary_all</td>
+<td>78.86%</td>
+<td>84.62%</td>
+<td>73.25%</td>
+<td>81.94%</td>
+</tr>
+<tr>
+<td>resnet50_subtype_all</td>
+<td>41.89%</td>
+<td>46.15%</td>
+<td>23.04%</td>
+<td>26.19%</td>
+</tr>
+</tbody>
+</table></div>
+<p>EfficientNet-B3 binary cao hơn ResNet binary về hai accuracy trong đợt này.
+ResNet subtype cao hơn EfficientNet subtype, nhưng các accuracy subtype đều
+thấp hơn binary. Không coi các run baseline là Warmup hoặc Gradual chỉ vì có
+cùng tên backbone.
+Chi tiết và ma trận nhầm lẫn: <a href="tai_lieu/BAO_CAO_DANH_GIA_4_MO_HINH.md">báo cáo baseline</a>.</p>
+<h2 id="khao-sat-8-va-lua-chon-nhom-5">5. Khảo sát 8 và lựa chọn nhóm 5</h2>
+<p>Tám kiến trúc khảo sát là CAFormer, ConvNeXt, Swin, EVA02, DeiT III, MaxViT,
+ConvNeXt V2 và ResNet. Phần còn lưu chủ yếu là biểu đồ; các số validation trong
+báo cáo khảo sát là số làm tròn/ước lượng, không phải test metrics và không có
+đủ log thô để kiểm toán từng run. Giữ nguyên sự khác biệt mức độ bằng chứng này.</p>
+<p>Chọn ConvNeXt, CAFormer, EVA02, ResNet và bổ sung MobileNetV4 để thực nghiệm tiếp.
+Nhóm 5 không bao gồm Swin/DeiT/MaxViT/ConvNeXt V2; việc không có hai chiến lược cho
+bốn kiến trúc đó không làm ma trận nhóm rút gọn bị thiếu.
+Chi tiết: <a href="tai_lieu/BAO_CAO_KHAO_SAT_8_MO_HINH_CU.md">khảo sát 8</a>.</p>
+<h2 id="chien-luoc-warmup">6. Chiến lược Warmup</h2>
+<p>Đóng băng backbone trong 1–3 epoch đầu, chỉ train classifier head; sau đó mở toàn
+bộ backbone với LR bằng 0,1 × LR head. Các cấu hình và ngân sách epoch khác nhau
+được ghi trong bảng siêu tham số và config gốc. CAFormer Warmup thiếu config gốc,
+cấu hình tương ứng chỉ được khôi phục từ template generator và có đánh dấu.</p>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mô hình</th>
+<th>Test loss</th>
+<th>Test image acc</th>
+<th>Test patient acc</th>
+<th>Epoch đã chạy</th>
+<th>Best epoch (từ 0)</th>
+<th>Phiên bản</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConvNeXt-Tiny</td>
+<td>0.4424</td>
+<td>88.07%</td>
+<td>92.31% (12/13)</td>
+<td>19</td>
+<td>8</td>
+<td>warmup</td>
+</tr>
+<tr>
+<td>CAFormer-S18</td>
+<td>0.5131</td>
+<td>84.24%</td>
+<td>84.62% (11/13)</td>
+<td>25</td>
+<td>17</td>
+<td>warmup</td>
+</tr>
+<tr>
+<td>MobileNetV4-Medium</td>
+<td>0.4285</td>
+<td>81.20%</td>
+<td>84.62% (11/13)</td>
+<td>18</td>
+<td>7</td>
+<td>warmup</td>
+</tr>
+<tr>
+<td>EVA02-Tiny</td>
+<td>0.4876</td>
+<td>81.05%</td>
+<td>76.92% (10/13)</td>
+<td>19</td>
+<td>6</td>
+<td>warmup</td>
+</tr>
+<tr>
+<td>ResNet-50</td>
+<td>0.5005</td>
+<td>77.38%</td>
+<td>76.92% (10/13)</td>
+<td>13</td>
+<td>4</td>
+<td>warmup</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chi tiết: <a href="tai_lieu/BAO_CAO_5_MO_HINH_DONG_BANG_WARMUP.md">Warmup</a>.</p>
+<h2 id="chien-luoc-gradual-unfreezing">7. Chiến lược Gradual Unfreezing</h2>
+<p>Head train trong epoch 0–3; mở thêm nhóm từ sâu đến nông ở epoch 4/8/12/16, tạo lại
+optimizer/scheduler mỗi pha. Dùng lịch trong unfreeze_schedule.json làm nguồn.</p>
+<p>Các lượt gradual có hai phiên bản: ConvNeXt, CAFormer, MobileNetV4 và EVA02 dùng
+<code>legacy</code>; ResNet-50 dùng <code>complete_v1</code>. Bản legacy giữ lại một phần backbone đóng
+băng khi kết thúc 20 epoch; bản ResNet mở đủ backbone ở epoch 16 và giữ module đóng
+băng ở chế độ eval. Vì vậy, đây là đối chiếu các cấu hình đã chạy, chưa phải thí
+nghiệm cô lập hoàn toàn ảnh hưởng của chiến lược. Không đổi nhãn kết quả legacy
+thành complete_v1 và không suy ra mô hình nào cũng đã fine-tune toàn bộ mạng.</p>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mô hình</th>
+<th>Test loss</th>
+<th>Test image acc</th>
+<th>Test patient acc</th>
+<th>Epoch đã chạy</th>
+<th>Best epoch (từ 0)</th>
+<th>Phiên bản</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConvNeXt-Tiny</td>
+<td>0.3440</td>
+<td>85.10%</td>
+<td>84.62% (11/13)</td>
+<td>20</td>
+<td>8</td>
+<td>legacy</td>
+</tr>
+<tr>
+<td>CAFormer-S18</td>
+<td>0.4920</td>
+<td>77.61%</td>
+<td>84.62% (11/13)</td>
+<td>20</td>
+<td>14</td>
+<td>legacy</td>
+</tr>
+<tr>
+<td>MobileNetV4-Medium</td>
+<td>0.5390</td>
+<td>72.39%</td>
+<td>84.62% (11/13)</td>
+<td>20</td>
+<td>9</td>
+<td>legacy</td>
+</tr>
+<tr>
+<td>EVA02-Tiny</td>
+<td>0.6270</td>
+<td>71.68%</td>
+<td>69.23% (9/13)</td>
+<td>20</td>
+<td>13</td>
+<td>legacy</td>
+</tr>
+<tr>
+<td>ResNet-50</td>
+<td>0.5969</td>
+<td>69.03%</td>
+<td>76.92% (10/13)</td>
+<td>20</td>
+<td>11</td>
+<td>complete_v1</td>
+</tr>
+</tbody>
+</table></div>
+<p>ResNet vừa bổ sung train 20 epoch nhưng best checkpoint ở epoch 11, trước pha
+mở toàn bộ. Vì vậy, báo cáo đúng rằng lịch train mở đủ mạng, còn checkpoint test
+được chọn ở thời điểm chỉ mở hai nhóm backbone sâu. Không đổi epoch tốt nhất sang
+19 để làm lịch trông đầy đủ.
+Chi tiết: <a href="tai_lieu/BAO_CAO_5_MO_HINH_DONG_BANG_THEO_LOP.md">Gradual</a>.</p>
+<h2 id="oi-chieu-ket-qua-hai-chien-luoc">8. Đối chiếu kết quả hai chiến lược</h2>
+<div class="report-table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mô hình</th>
+<th>Loss Warmup → Gradual</th>
+<th>Δ loss tương đối</th>
+<th>Δ image acc (điểm %)</th>
+<th>Δ patient acc (điểm %)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ConvNeXt-Tiny</td>
+<td>0.4424 → 0.3440</td>
+<td>-22.24%</td>
+<td>-2.96</td>
+<td>-7.69</td>
+</tr>
+<tr>
+<td>CAFormer-S18</td>
+<td>0.5131 → 0.4920</td>
+<td>-4.11%</td>
+<td>-6.63</td>
+<td>+0.00</td>
+</tr>
+<tr>
+<td>MobileNetV4-Medium</td>
+<td>0.4285 → 0.5390</td>
+<td>+25.78%</td>
+<td>-8.81</td>
+<td>+0.00</td>
+</tr>
+<tr>
+<td>EVA02-Tiny</td>
+<td>0.4876 → 0.6270</td>
+<td>+28.59%</td>
+<td>-9.36</td>
+<td>-7.69</td>
+</tr>
+<tr>
+<td>ResNet-50</td>
+<td>0.5005 → 0.5969</td>
+<td>+19.26%</td>
+<td>-8.35</td>
+<td>+0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p><img src="hinh_anh/notebooks/gradual_unfreezing/result/comparison_warmup_vs_gradual.png" alt="So sánh test của đủ năm kiến trúc" /></p>
+<p><img src="hinh_anh/notebooks/gradual_unfreezing/result/curves_comparison_all5.png" alt="Train và validation của đủ năm kiến trúc" /></p>
+<p>Warmup có image accuracy cao hơn gradual ở cả năm kiến trúc. Gradual giảm loss
+ở ConvNeXt/CAFormer nhưng tăng loss ở ba model còn lại. Patient accuracy giữ
+nguyên ở CAFormer/MobileNetV4/ResNet và giảm một bệnh nhân ở ConvNeXt/EVA02.
+Không có chiến lược thắng mọi chỉ số. Không kết hợp loss 0,3440 của ConvNeXt
+gradual với patient accuracy 92,31% của ConvNeXt Warmup như một kết quả duy nhất.</p>
+<p>ResNet gradual có loss 0,5969 và image accuracy 69,03%, thấp hơn Warmup về chất
+lượng trên hai chỉ số đó; patient accuracy bằng nhau ở 10/13. Kết quả bất lợi
+này được giữ trong cả bảng lẫn biểu đồ.</p>
+<h2 id="thao-luan-gioi-han-va-ket-luan-thuc-nghiem">9. Thảo luận, giới hạn và kết luận thực nghiệm</h2>
+<p>Tập test chỉ có 13 bệnh nhân; một bệnh nhân tương ứng khoảng 7,69 điểm phần trăm.
+Chưa có nhiều seed/lần chạy độc lập hoặc kiểm định thống kê, nên không báo cáo
+p-value hay khẳng định khác biệt có ý nghĩa thống kê. Ảnh của cùng bệnh nhân có
+liên hệ với nhau; không coi 1.282 ảnh là 1.282 đơn vị bệnh nhân độc lập.
+Cross-entropy thấp hơn không tự chứng minh hiệu chuẩn xác suất tốt hơn; chưa có
+ECE, Brier score hoặc reliability diagram. Chưa đo gradient/feature drift để kết
+luận loại bỏ gradient shock hay catastrophic forgetting. Kết quả này chưa xác
+lập độ an toàn hoặc khả năng triển khai lâm sàng.</p>
+<p>Số epoch, thời điểm early stopping, lịch nhóm và chế độ module giữa các run chưa
+đồng nhất. Phần cứng/phần mềm từng phiên không được lưu đầy đủ; thời gian trong
+history chỉ dùng mô tả run, không để kết luận model nào nhanh nhất. Khảo sát 8
+thiếu log gốc; CAFormer Warmup thiếu config gốc. Những thiếu hụt này được ghi trong
+provenance thay vì điền một kết quả giả định.</p>
+<p>Trong nhóm hiện tại, ConvNeXt Warmup đạt accuracy ảnh/bệnh nhân cao nhất và
+ConvNeXt gradual đạt loss thấp nhất. CAFormer/MobileNetV4 giữ cùng patient accuracy
+qua hai chiến lược; ResNet cung cấp baseline đối chiếu và không cải thiện khi
+chuyển sang cấu hình gradual này. Nếu ưu tiên lựa chọn để khảo sát tiếp, cần nêu
+rõ mục tiêu (accuracy, loss, kích thước hoặc thời gian đã đo), không gọi một mô
+hình là tốt nhất toàn diện theo dữ liệu hiện có.</p>
+<p>Bước tiếp theo có thể thống nhất giao thức và seed, chạy lặp độc lập, đánh giá
+calibration và xuất dự đoán từng ảnh/bệnh nhân cho nhóm 5. Các gợi ý này là hướng
+phát triển, không phải phần bắt buộc còn thiếu của ma trận thực nghiệm hiện tại.</p>
+<h2 id="nguon-so-lieu-va-tai-lieu-e-viet-bao-cao">10. Nguồn số liệu và tài liệu để viết báo cáo</h2>
+<ul>
+<li><a href="bang_so_lieu/freezing_10_runs.csv">Bảng metrics đủ 10 lượt</a>, giá trị accuracy dạng 0–1.</li>
+<li><a href="bang_so_lieu/warmup_vs_gradual.csv">Bảng chênh lệch</a>, accuracy theo % và chênh lệch điểm %.</li>
+<li><a href="bang_so_lieu/hyperparameters.csv">Siêu tham số và nguồn config</a>.</li>
+<li><a href="bang_so_lieu/provenance.json">Nguồn từng run</a>, <a href="bang_so_lieu/split_audit.csv">kiểm tra split</a>.</li>
+<li><code>ket_qua_goc/</code> giữ JSON/CSV/schedule/parquet/hình gốc; không sửa nội dung metrics.</li>
+<li><a href="bang_so_lieu/checkpoint_index.csv">Chỉ mục trọng số</a> dẫn đến checkpoint gốc trong repo;
+không nhân bản file .pt hay ảnh dữ liệu vào hồ sơ viết báo cáo.</li>
+<li><a href="tai_lieu/NGUON_GOC_BAI_BAO_VA_PHUONG_PHAP.md">Nguồn bài báo/phương pháp</a>.</li>
+<li><a href="GHI_CHU_CAP_NHAT.md">Ghi chú chất lượng và thay đổi</a>.</li>
+</ul>
+<p>Các biểu đồ/PDF trong <code>paper/</code> cũ có số liệu mô phỏng theo chính phần mô tả của
+script make_figures.py; không dùng chúng làm kết quả thực nghiệm của nhóm. Bộ hồ
+sơ này không đưa các hình mô phỏng đó vào phần kết quả.</p>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

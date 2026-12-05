@@ -1,0 +1,4 @@
+preset = "basic"
+project-includes = ["*.py"]
+search-path = ["."]
+python-interpreter-path = ".venv/Scripts/python.exe"
