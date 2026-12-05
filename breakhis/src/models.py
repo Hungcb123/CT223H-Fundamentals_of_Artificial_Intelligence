@@ -28,7 +28,20 @@ except ImportError as exc:  # pragma: no cover
     ) from exc
 
 
-BackboneName = Literal["resnet50", "efficientnet_b3", "swin_tiny", "densenet121"]
+BackboneName = Literal[
+    "resnet50",
+    "densenet121",
+    "efficientnet_b3",
+    "convnext_tiny",
+    "convnextv2_tiny",
+    "swin_tiny",
+    "deit3_small",
+    "eva02_tiny",
+    "maxvit_tiny",
+    "caformer_s18",
+    "fastvit_s12",
+    "mobilenetv4_medium",
+]
 
 
 @dataclass
@@ -43,33 +56,72 @@ class ModelSpec:
 # Canonical configs. Keep input sizes modest — BreakHis is 700x460 native and
 # crops/resizes are common in the literature.
 SPECS: dict[BackboneName, ModelSpec] = {
+    # --- Mốc chuẩn kinh điển (Classic Benchmarks) ---
     "resnet50": ModelSpec(
-        name="resnet50",
-        input_size=224,
-        mean=(0.485, 0.456, 0.406),
-        std=(0.229, 0.224, 0.225),
+        name="resnet50", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
         timm_name="resnet50",
     ),
+    "densenet121": ModelSpec(
+        name="densenet121", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="densenet121",
+    ),
     "efficientnet_b3": ModelSpec(
-        name="efficientnet_b3",
-        input_size=300,
-        mean=(0.485, 0.456, 0.406),
-        std=(0.229, 0.224, 0.225),
+        name="efficientnet_b3", input_size=300,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
         timm_name="efficientnet_b3",
     ),
+
+    # --- CNN thế hệ mới (Next-Gen ConvNets) ---
+    "convnext_tiny": ModelSpec(
+        name="convnext_tiny", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="convnext_tiny",
+    ),
+    "convnextv2_tiny": ModelSpec(
+        name="convnextv2_tiny", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="convnextv2_tiny",
+    ),
+    "mobilenetv4_medium": ModelSpec(
+        name="mobilenetv4_medium", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="mobilenetv4_conv_medium",
+    ),
+
+    # --- Vision Transformers thuần túy & phân cấp (ViT & Swin) ---
     "swin_tiny": ModelSpec(
-        name="swin_tiny",
-        input_size=224,
-        mean=(0.485, 0.456, 0.406),
-        std=(0.229, 0.224, 0.225),
+        name="swin_tiny", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
         timm_name="swin_tiny_patch4_window7_224",
     ),
-    "densenet121": ModelSpec(
-        name="densenet121",
-        input_size=224,
-        mean=(0.485, 0.456, 0.406),
-        std=(0.229, 0.224, 0.225),
-        timm_name="densenet121",
+    "deit3_small": ModelSpec(
+        name="deit3_small", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="deit3_small_patch16_224",
+    ),
+    "eva02_tiny": ModelSpec(
+        name="eva02_tiny", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="eva02_tiny_patch14_224",
+    ),
+
+    # --- Mô hình lai (Hybrid CNN-Transformer / Multi-Axis) ---
+    "maxvit_tiny": ModelSpec(
+        name="maxvit_tiny", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="maxvit_tiny_tf_224",
+    ),
+    "caformer_s18": ModelSpec(
+        name="caformer_s18", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="caformer_s18",
+    ),
+    "fastvit_s12": ModelSpec(
+        name="fastvit_s12", input_size=224,
+        mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225),
+        timm_name="fastvit_s12",
     ),
 }
 
@@ -118,7 +170,8 @@ def build_model(
         num_classes=0,
         global_pool="avg",
     )
-    in_features = body.num_features
+    # Hỗ trợ lấy đúng số chiều đặc trưng (vd MobileNetV4 có head_hidden_size=1280 thay vì num_features=960)
+    in_features = getattr(body, "head_hidden_size", None) or body.num_features
     model = BreakHisClassifier(body, in_features, num_classes, dropout=dropout)
     return model, spec
 
@@ -143,4 +196,16 @@ def gradcam_target_layer(model: BreakHisClassifier, backbone: BackboneName) -> n
     if backbone == "densenet121":
         # timm's DenseNet keeps features under body.features.denseblockN
         return body.features.denseblock4
+    if backbone in ("convnext_tiny", "convnextv2_tiny"):
+        return body.stages[-1].blocks[-1]
+    if backbone in ("deit3_small", "eva02_tiny"):
+        return body.blocks[-1].norm1
+    if backbone in ("maxvit_tiny", "caformer_s18", "fastvit_s12"):
+        return body.stages[-1].blocks[-1]
+    if backbone == "mobilenetv4_medium":
+        return body.conv_head
+    # Generic fallback: last layer before pooling
+    children = list(body.children())
+    if children:
+        return children[-1]
     raise ValueError(f"No Grad-CAM target registered for {backbone!r}")

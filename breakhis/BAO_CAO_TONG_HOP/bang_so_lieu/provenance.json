@@ -1,0 +1,102 @@
+[
+  {
+    "run": "warmup_convnext_tiny",
+    "source": "notebooks/5_selected_models/convnext_tiny/convnext_tiny",
+    "copied_to": "ket_qua_goc/nhom_5/warmup_convnext_tiny",
+    "config_source": "notebooks/5_selected_models/convnext_tiny/convnext_tiny/config.json",
+    "schedule_version": "warmup",
+    "best_epoch_from_history": 8,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "warmup_caformer_s18",
+    "source": "notebooks/5_selected_models/caformer_s18",
+    "copied_to": "ket_qua_goc/nhom_5/warmup_caformer_s18",
+    "config_source": "generate_5_selected_notebooks.py (template; original config.json missing)",
+    "schedule_version": "warmup",
+    "best_epoch_from_history": 17,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "warmup_mobilenetv4_medium",
+    "source": "notebooks/5_selected_models/mobilenetv4_medium/mobilenetv4_medium",
+    "copied_to": "ket_qua_goc/nhom_5/warmup_mobilenetv4_medium",
+    "config_source": "notebooks/5_selected_models/mobilenetv4_medium/mobilenetv4_medium/config.json",
+    "schedule_version": "warmup",
+    "best_epoch_from_history": 7,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "warmup_eva02_tiny",
+    "source": "notebooks/5_selected_models/eva02_tiny",
+    "copied_to": "ket_qua_goc/nhom_5/warmup_eva02_tiny",
+    "config_source": "notebooks/5_selected_models/eva02_tiny/config.json",
+    "schedule_version": "warmup",
+    "best_epoch_from_history": 6,
+    "test_summary": "summary.json",
+    "history_file": "history (2).csv"
+  },
+  {
+    "run": "warmup_resnet50",
+    "source": "notebooks/5_selected_models/resnet50",
+    "copied_to": "ket_qua_goc/nhom_5/warmup_resnet50",
+    "config_source": "notebooks/5_selected_models/resnet50/config.json",
+    "schedule_version": "warmup",
+    "best_epoch_from_history": 4,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "gradual_convnext_tiny",
+    "source": "notebooks/gradual_unfreezing/result/gradual_convnext_tiny",
+    "copied_to": "ket_qua_goc/nhom_5/gradual_convnext_tiny",
+    "config_source": "notebooks/gradual_unfreezing/result/gradual_convnext_tiny/config.json",
+    "schedule_version": "legacy",
+    "best_epoch_from_history": 8,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "gradual_caformer_s18",
+    "source": "notebooks/gradual_unfreezing/result/gradual_caformer_s18",
+    "copied_to": "ket_qua_goc/nhom_5/gradual_caformer_s18",
+    "config_source": "notebooks/gradual_unfreezing/result/gradual_caformer_s18/config.json",
+    "schedule_version": "legacy",
+    "best_epoch_from_history": 14,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "gradual_mobilenetv4_medium",
+    "source": "notebooks/gradual_unfreezing/result/gradual_mobilenetv4_medium",
+    "copied_to": "ket_qua_goc/nhom_5/gradual_mobilenetv4_medium",
+    "config_source": "notebooks/gradual_unfreezing/result/gradual_mobilenetv4_medium/config.json",
+    "schedule_version": "legacy",
+    "best_epoch_from_history": 9,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "gradual_eva02_tiny",
+    "source": "notebooks/gradual_unfreezing/result/gradual_eva02_tiny",
+    "copied_to": "ket_qua_goc/nhom_5/gradual_eva02_tiny",
+    "config_source": "notebooks/gradual_unfreezing/result/gradual_eva02_tiny/config.json",
+    "schedule_version": "legacy",
+    "best_epoch_from_history": 13,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  },
+  {
+    "run": "gradual_resnet50",
+    "source": "notebooks/missing/missing_v1/gradual_resnet50",
+    "copied_to": "ket_qua_goc/nhom_5/gradual_resnet50",
+    "config_source": "notebooks/missing/missing_v1/gradual_resnet50/config.json",
+    "schedule_version": "complete_v1",
+    "best_epoch_from_history": 11,
+    "test_summary": "summary.json",
+    "history_file": "history.csv"
+  }
+]

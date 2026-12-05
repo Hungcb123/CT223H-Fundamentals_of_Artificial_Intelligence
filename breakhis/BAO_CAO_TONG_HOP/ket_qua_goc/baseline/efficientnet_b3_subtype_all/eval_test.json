@@ -1,0 +1,376 @@
+{
+  "checkpoint": "/mnt/d/Project_CT223H_N\u1ec1n t\u1ea3ng tr\u00ed tu\u1ec7 nh\u00e2n t\u1ea1o/breakhis/models/efficientnet_b3_subtype_all/best.pt",
+  "split": "test",
+  "image_level": {
+    "accuracy": 0.312792511700468,
+    "macro_f1": 0.19595453948841432,
+    "per_class": {
+      "A": {
+        "precision": 0.10204081632653061,
+        "recall": 0.2459016393442623,
+        "f1-score": 0.14423076923076922,
+        "support": 61.0
+      },
+      "F": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "PT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "TA": {
+        "precision": 0.98,
+        "recall": 0.25925925925925924,
+        "f1-score": 0.4100418410041841,
+        "support": 189.0
+      },
+      "DC": {
+        "precision": 0.5995316159250585,
+        "recall": 0.4758364312267658,
+        "f1-score": 0.5305699481865285,
+        "support": 538.0
+      },
+      "LC": {
+        "precision": 0.375886524822695,
+        "recall": 0.26903553299492383,
+        "f1-score": 0.3136094674556213,
+        "support": 197.0
+      },
+      "MC": {
+        "precision": 0.8235294117647058,
+        "recall": 0.09427609427609428,
+        "f1-score": 0.1691842900302115,
+        "support": 297.0
+      },
+      "PC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.312792511700468,
+      "macro avg": {
+        "precision": 0.36012354610487374,
+        "recall": 0.1680386196376632,
+        "f1-score": 0.19595453948841432,
+        "support": 1282.0
+      },
+      "weighted avg": {
+        "precision": 0.6494776753882905,
+        "recall": 0.312792511700468,
+        "f1-score": 0.3773567989274183,
+        "support": 1282.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        15,
+        34,
+        1,
+        1,
+        0,
+        0,
+        5,
+        5
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        39,
+        26,
+        49,
+        27,
+        0,
+        0,
+        46
+      ],
+      [
+        14,
+        11,
+        14,
+        0,
+        256,
+        77,
+        1,
+        165
+      ],
+      [
+        12,
+        7,
+        8,
+        0,
+        74,
+        53,
+        0,
+        43
+      ],
+      [
+        104,
+        19,
+        9,
+        0,
+        70,
+        11,
+        28,
+        56
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "classes": [
+      "A",
+      "F",
+      "PT",
+      "TA",
+      "DC",
+      "LC",
+      "MC",
+      "PC"
+    ]
+  },
+  "patient_level": {
+    "n_patients": 13,
+    "accuracy": 0.38461538461538464,
+    "macro_f1": 0.20952380952380953,
+    "per_class": {
+      "A": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "F": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "PT": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "TA": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 2.0
+      },
+      "DC": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1-score": 0.8,
+        "support": 5.0
+      },
+      "LC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "MC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 3.0
+      },
+      "PC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0.0
+      },
+      "accuracy": 0.38461538461538464,
+      "macro avg": {
+        "precision": 0.225,
+        "recall": 0.1625,
+        "f1-score": 0.18333333333333335,
+        "support": 13.0
+      },
+      "weighted avg": {
+        "precision": 0.46153846153846156,
+        "recall": 0.38461538461538464,
+        "f1-score": 0.41025641025641024,
+        "support": 13.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "classes": [
+      "A",
+      "F",
+      "PT",
+      "TA",
+      "DC",
+      "LC",
+      "MC",
+      "PC"
+    ],
+    "patient_ids": [
+      "14-10147",
+      "14-11951",
+      "14-13412",
+      "14-13418DE",
+      "14-14946",
+      "14-15572",
+      "14-16184CD",
+      "14-16196",
+      "14-16336",
+      "14-16456",
+      "14-21978AB",
+      "14-29960CD",
+      "14-4364"
+    ]
+  },
+  "per_magnification": [
+    {
+      "magnification": 40,
+      "n_images": 323,
+      "n_patients": 13,
+      "image_acc": 0.26625386996904027,
+      "image_macro_f1": 0.1375349113252339,
+      "patient_acc": 0.38461538461538464,
+      "patient_macro_f1": 0.20952380952380953
+    },
+    {
+      "magnification": 100,
+      "n_images": 337,
+      "n_patients": 13,
+      "image_acc": 0.37388724035608306,
+      "image_macro_f1": 0.22088032414119368,
+      "patient_acc": 0.46153846153846156,
+      "patient_macro_f1": 0.27056277056277056
+    },
+    {
+      "magnification": 200,
+      "n_images": 346,
+      "n_patients": 13,
+      "image_acc": 0.3583815028901734,
+      "image_macro_f1": 0.22649631396272624,
+      "patient_acc": 0.46153846153846156,
+      "patient_macro_f1": 0.30476190476190473
+    },
+    {
+      "magnification": 400,
+      "n_images": 276,
+      "n_patients": 13,
+      "image_acc": 0.23550724637681159,
+      "image_macro_f1": 0.17138896412059873,
+      "patient_acc": 0.3076923076923077,
+      "patient_macro_f1": 0.17857142857142858
+    }
+  ]
+}

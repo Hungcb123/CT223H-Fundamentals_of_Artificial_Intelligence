@@ -54,7 +54,7 @@ void push(Stack *stack, Node *v){
     stack->Element[stack->top] = v;
 }
 
-const char *action[] = {"Ly thu 1-3", "Ly thu 2-4", "Ly thu 3-5", "Ly thu 4-6", "Ly thu 5-3", "Ly thu 6-4"};
+const char *action[] = {"Ly thu 1-3", "Ly thu 2-4", "Ly thu 3-5", "Ly thu 4-6", "Khoi tao  "};
 
 int upLy13(State state, State *result){
     for(int i = 0; i < 6; i++){
@@ -171,7 +171,7 @@ int empty(Stack stack){
 Node* dfs(State state){
     Node *root = (Node*)malloc(sizeof(Node));
     root->parent = NULL;
-    root->lyBatDauLat = 1;
+    root->lyBatDauLat = 4;
     root->state = state;
 
     Stack openStack;
@@ -193,7 +193,7 @@ Node* dfs(State state){
         for(int i = 1; i <= 4; i++){
             Node *nextNode = (Node*)malloc(sizeof(Node));   
             nextNode->parent = node;
-            nextNode->lyBatDauLat = i; 
+            nextNode->lyBatDauLat = i - 1; 
             if(call_operation(node->state, &nextNode->state, i)){
                 if(!checkExistInStack(nextNode, &openStack) && !checkExistInStack(nextNode, &closeStack)){
                     push(&openStack, nextNode);

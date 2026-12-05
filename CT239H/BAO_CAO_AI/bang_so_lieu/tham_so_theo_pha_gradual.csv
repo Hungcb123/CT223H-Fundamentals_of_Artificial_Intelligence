@@ -1,0 +1,26 @@
+model,version,start_epoch,end_epoch,label,trainable_head_params,trainable_backbone_params,trainable_total_params,frozen_backbone_params,total_params
+resnet50,complete_v1,0,3,Phase 0: Head-only warmup,4098,0,4098,23508032,23512130
+resnet50,complete_v1,4,7,Phase 1: Mở layer4,4098,14964736,14968834,8543296,23512130
+resnet50,complete_v1,8,11,Phase 2: Mở layer3,4098,22063104,22067202,1444928,23512130
+resnet50,complete_v1,12,15,Phase 3: Mở layer2,4098,23282688,23286786,225344,23512130
+resnet50,complete_v1,16,19,Phase 4: Mở layer1 + conv1 + bn1,4098,23508032,23512130,0,23512130
+convnext_tiny,legacy,0,3,Phase 0: Head-only warmup,1538,0,1538,27820128,27821666
+convnext_tiny,legacy,4,7,"Phase 1: Mở Stage 3 (15,470,592 params)",1538,15470592,15472130,12349536,27821666
+convnext_tiny,legacy,8,11,"Phase 2: Mở Stage 2 (11,112,960 params)",1538,26583552,26585090,1236576,27821666
+convnext_tiny,legacy,12,15,"Phase 3: Mở Stage 1 (992,256 params)",1538,27575808,27577346,244320,27821666
+convnext_tiny,legacy,16,19,"Phase 4: Mở Stage 0 (237,888 params)",1538,27813696,27815234,6432,27821666
+caformer_s18,legacy,0,3,Phase 0: Head-only warmup,1026,0,1026,23237936,23238962
+caformer_s18,legacy,4,7,"Phase 1: Mở Stage 3 - Transformer (Self-Attention toàn cục) (10,918,726 params)",1026,10918726,10919752,12319210,23238962
+caformer_s18,legacy,8,11,"Phase 2: Mở Stage 2 - Transformer (Self-Attention toàn cục) (11,439,826 params)",1026,22358552,22359578,879384,23238962
+caformer_s18,legacy,12,15,"Phase 3: Mở Stage 1 - Conv (MHCA cục bộ) (702,156 params)",1026,23060708,23061734,177228,23238962
+caformer_s18,legacy,16,19,"Phase 4: Mở Stage 0 - Conv (MHCA cục bộ) (166,668 params)",1026,23227376,23228402,10560,23238962
+eva02_tiny,legacy,0,3,Phase 0: Head-only warmup,386,0,386,5502144,5502530
+eva02_tiny,legacy,4,7,Phase 1: Mở FC Norm,386,384,770,5501760,5502530
+eva02_tiny,legacy,8,11,"Phase 2: Mở Blocks 9-11 (sâu nhất) (1,334,784 params)",386,1335168,1335554,4166976,5502530
+eva02_tiny,legacy,12,15,"Phase 3: Mở Blocks 6-8 (trung bình sâu) (1,334,784 params)",386,2669952,2670338,2832192,5502530
+eva02_tiny,legacy,16,19,"Phase 4: Mở Blocks 3-5 (trung bình thấp) (1,334,784 params)",386,4004736,4005122,1497408,5502530
+mobilenetv4_medium,legacy,0,3,Phase 0: Head-only warmup,2562,0,2562,8434512,8437074
+mobilenetv4_medium,legacy,4,7,Phase 1: Mở Conv Head (1x1 Expansion),2562,1231360,1233922,7203152,8437074
+mobilenetv4_medium,legacy,8,11,"Phase 2: Mở Block 4 (247,680 params)",2562,1479040,1481602,6955472,8437074
+mobilenetv4_medium,legacy,12,15,"Phase 3: Mở Block 3 (5,330,592 params)",2562,6809632,6812194,1624880,8437074
+mobilenetv4_medium,legacy,16,19,"Phase 4: Mở Block 2 (1,521,040 params)",2562,8330672,8333234,103840,8437074

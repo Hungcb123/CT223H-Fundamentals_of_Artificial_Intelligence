@@ -1,0 +1,4 @@
+__split__,images,patients
+test,1282,13
+train,5336,56
+val,1291,12

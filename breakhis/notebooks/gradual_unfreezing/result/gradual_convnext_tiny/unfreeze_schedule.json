@@ -1,0 +1,46 @@
+[
+  {
+    "start_epoch": 0,
+    "end_epoch": 3,
+    "label": "Phase 0: Head-only warmup",
+    "unfrozen_stages": []
+  },
+  {
+    "start_epoch": 4,
+    "end_epoch": 7,
+    "label": "Phase 1: Mở Stage 3 (15,470,592 params)",
+    "unfrozen_stages": [
+      4
+    ]
+  },
+  {
+    "start_epoch": 8,
+    "end_epoch": 11,
+    "label": "Phase 2: Mở Stage 2 (11,112,960 params)",
+    "unfrozen_stages": [
+      4,
+      3
+    ]
+  },
+  {
+    "start_epoch": 12,
+    "end_epoch": 15,
+    "label": "Phase 3: Mở Stage 1 (992,256 params)",
+    "unfrozen_stages": [
+      4,
+      3,
+      2
+    ]
+  },
+  {
+    "start_epoch": 16,
+    "end_epoch": 19,
+    "label": "Phase 4: Mở Stage 0 (237,888 params)",
+    "unfrozen_stages": [
+      4,
+      3,
+      2,
+      1
+    ]
+  }
+]

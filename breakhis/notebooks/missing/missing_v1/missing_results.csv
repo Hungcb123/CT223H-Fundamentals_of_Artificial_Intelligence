@@ -1,0 +1,2 @@
+job,best_val_pat_acc,test_loss,test_img_acc,test_pat_acc,epochs_run,strategy,unfreeze_every,schedule_version
+gradual_resnet50,1.0,0.5969270482636093,0.6903276131045242,0.7692307692307693,20,gradual_unfreezing,4,complete_v1

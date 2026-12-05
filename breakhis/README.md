@@ -1,5 +1,17 @@
 # BreakHis Multi-Magnification Breast Cancer Histopathology Classifier
 
+## Hồ sơ báo cáo thực nghiệm hiện tại
+
+Đã hoàn tất **5 Warmup + 5 Gradual**, có ResNet-50 gradual vừa bổ sung.
+Mở [bộ tài liệu từ đầu đến cuối](BAO_CAO_TONG_HOP/README.md) hoặc dùng
+[bản ZIP để chia sẻ](BAO_CAO_TONG_HOP.zip). Bộ này có báo cáo, bảng CSV, hình,
+log/summary gốc và nguồn từng run. Gradual ResNet dùng `complete_v1`, bốn run
+gradual còn lại dùng `legacy`; báo cáo đã ghi rõ khác biệt.
+
+Baseline “4 checkpoint” là 2 kiến trúc × 2 bài toán, khác nhóm gradual 5 mô hình.
+Thư mục `paper/` cũ chứa nội dung/hình số liệu mô phỏng; dùng bộ hồ sơ trên cho
+kết quả thực nghiệm. Dựng lại hồ sơ bằng `python3 build_report_bundle.py` tại đây.
+
 End-to-end pipeline for the **BreakHis** dataset (Breast Cancer
 Histopathological Database — 7,909 H&E images at 40X / 100X / 200X / 400X,
 8 subtypes split benign vs malignant) covering:

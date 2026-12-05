@@ -26,6 +26,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable, Sequence
+import time
 
 import numpy as np
 import pandas as pd
@@ -339,7 +340,18 @@ class BreakHisDataset(Dataset):
 
     def __getitem__(self, idx: int):
         row = self.df.iloc[idx]
-        img = np.array(Image.open(row["path"]).convert("RGB"))
+        img = None
+        for attempt in range(3):
+            try:
+                img = np.array(Image.open(row["path"]).convert("RGB"))
+                break
+            except Exception as e:
+                if attempt < 2:
+                    time.sleep(0.3)
+                else:
+                    # Nếu Google Drive bị lỗi mạng tạm thời hoặc thiếu file lẻ, tự động dùng mẫu kế tiếp chống sập
+                    print(f"\n[Warning] Không thể đọc '{row['path']}' ({e}). Tự động dùng mẫu kế tiếp...")
+                    return self.__getitem__((idx + 1) % len(self.df))
 
         if self.stain_normalizer is not None:
             img = self.stain_normalizer.transform(img)

@@ -1,0 +1,2 @@
+nguoi(X).
+chet(X).

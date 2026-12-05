@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import shutil
 import time
 from collections import defaultdict
 from dataclasses import asdict, dataclass
@@ -67,11 +68,15 @@ class TrainConfig:
     val_size: float = 0.15
     test_size: float = 0.15
     seed: int = 42
-    num_workers: int = 4
+    num_workers: int = 2
     use_stain_norm: bool = True
     stain_ref: str | None = None
     use_amp: bool = True
     early_stop_patience: int = 8
+    freeze_backbone: bool = False
+    freeze_epochs: int = 0
+    grad_clip: float = 1.0
+    sync_dir: str | None = None
 
 
 # -- data assembly -----------------------------------------------------------
@@ -187,13 +192,26 @@ def _patient_accuracy(probs: np.ndarray, labels: np.ndarray, metas: list[dict]) 
     return correct / max(1, len(bucket))
 
 
-def _run_epoch(model, loader, *, optimizer, scaler, device, train: bool):
+def _set_backbone_freeze(model, freeze: bool) -> None:
+    for param in model.backbone.parameters():
+        param.requires_grad = not freeze
+
+
+def _run_epoch(model, loader, *, optimizer, scaler, device, train: bool, freeze_backbone: bool = False, grad_clip: float = 1.0):
     model.train(mode=train)
+    if train and freeze_backbone:
+        model.backbone.eval()
     total_loss = 0.0
     total_n = 0
     all_probs: list[np.ndarray] = []
     all_labels: list[int] = []
     all_meta: list[dict] = []
+
+    use_autocast = (scaler is not None) and (device.type == "cuda")
+    if hasattr(torch, "amp") and hasattr(torch.amp, "autocast"):
+        autocast_ctx = torch.amp.autocast("cuda", enabled=use_autocast)
+    else:
+        autocast_ctx = torch.cuda.amp.autocast(enabled=use_autocast)
 
     with torch.set_grad_enabled(train):
         for imgs, labels, metas in loader:
@@ -203,17 +221,22 @@ def _run_epoch(model, loader, *, optimizer, scaler, device, train: bool):
             if train:
                 optimizer.zero_grad(set_to_none=True)
 
-            with torch.cuda.amp.autocast(enabled=scaler is not None):
+            with autocast_ctx:
                 logits = model(imgs)
                 loss = F.cross_entropy(logits, labels)
 
             if train:
                 if scaler is not None:
                     scaler.scale(loss).backward()
+                    if grad_clip > 0:
+                        scaler.unscale_(optimizer)
+                        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=grad_clip)
                     scaler.step(optimizer)
                     scaler.update()
                 else:
                     loss.backward()
+                    if grad_clip > 0:
+                        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=grad_clip)
                     optimizer.step()
 
             total_loss += loss.item() * imgs.size(0)
@@ -238,6 +261,70 @@ def _save_checkpoint(checkpoint: dict, path: Path) -> None:
         os.replace(pending, path)
     finally:
         pending.unlink(missing_ok=True)
+
+
+def _sync_files(source_dir: Path, sync_dir: str | Path | None, filenames: list[str]) -> None:
+    """Đồng bộ tức thời các file quan trọng sang Google Drive hoặc thư mục backup."""
+    if not sync_dir:
+        return
+    dest = Path(sync_dir)
+    try:
+        dest.mkdir(parents=True, exist_ok=True)
+        for name in filenames:
+            src = source_dir / name
+            if src.exists():
+                shutil.copy2(src, dest / name)
+        print(f"  [Drive Backup] 💾 -> Đã đồng bộ tức thời: {dest}")
+    except Exception as e:
+        print(f"  [Drive Backup Warning] Không thể đồng bộ: {e}")
+
+
+def _plot_training_curves(history: list[dict], save_path: Path, backbone: str) -> None:
+    """Tự động vẽ biểu đồ trực quan hóa tiến trình huấn luyện và lưu ra file ảnh."""
+    if not history:
+        return
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+
+        df = pd.DataFrame(history)
+        fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
+
+        # 1. Loss
+        axes[0].plot(df["epoch"], df["train_loss"], "b-o", label="Train Loss", lw=2, markersize=4)
+        axes[0].plot(df["epoch"], df["val_loss"], "r-s", label="Val Loss", lw=2, markersize=4)
+        axes[0].set_title(f"Hàm mất mát (Loss) - {backbone}", fontsize=11, fontweight="bold")
+        axes[0].set_xlabel("Epoch")
+        axes[0].set_ylabel("Loss")
+        axes[0].grid(True, linestyle="--", alpha=0.5)
+        axes[0].legend()
+
+        # 2. Patient Accuracy
+        axes[1].plot(df["epoch"], df["train_pat_acc"] * 100, "b-o", label="Train Patient Acc", lw=2, markersize=4)
+        axes[1].plot(df["epoch"], df["val_pat_acc"] * 100, "g-^", label="Val Patient Acc", lw=2, markersize=4)
+        best_pat = df["val_pat_acc"].max() * 100
+        axes[1].axhline(y=best_pat, color="darkgreen", linestyle=":", label=f"Best ({best_pat:.1f}%)")
+        axes[1].set_title(f"Độ chính xác Bệnh nhân (%)", fontsize=11, fontweight="bold")
+        axes[1].set_xlabel("Epoch")
+        axes[1].set_ylabel("Patient Accuracy (%)")
+        axes[1].grid(True, linestyle="--", alpha=0.5)
+        axes[1].legend()
+
+        # 3. Image Accuracy
+        axes[2].plot(df["epoch"], df["train_img_acc"] * 100, "b-o", label="Train Image Acc", lw=2, markersize=4)
+        axes[2].plot(df["epoch"], df["val_img_acc"] * 100, "m-d", label="Val Image Acc", lw=2, markersize=4)
+        axes[2].set_title(f"Độ chính xác Ảnh (%)", fontsize=11, fontweight="bold")
+        axes[2].set_xlabel("Epoch")
+        axes[2].set_ylabel("Image Accuracy (%)")
+        axes[2].grid(True, linestyle="--", alpha=0.5)
+        axes[2].legend()
+
+        plt.tight_layout()
+        plt.savefig(save_path, dpi=200)
+        plt.close(fig)
+    except Exception as e:
+        print(f"  [Plot Warning] Không thể vẽ biểu đồ: {e}")
 
 
 def train(cfg: TrainConfig) -> dict:
@@ -270,23 +357,60 @@ def train(cfg: TrainConfig) -> dict:
         cfg, splits, spec, stain_norm,
     )
 
-    optimizer = torch.optim.AdamW(model.parameters(),
-                                  lr=cfg.lr, weight_decay=cfg.weight_decay)
+    is_initially_frozen = cfg.freeze_backbone or (cfg.freeze_epochs > 0)
+    _set_backbone_freeze(model, freeze=is_initially_frozen)
+    currently_frozen = is_initially_frozen
+
+    total_params = sum(p.numel() for p in model.parameters())
+    trainable_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    print(
+        f"[train] Backbone frozen={is_initially_frozen} (freeze_epochs={cfg.freeze_epochs}). "
+        f"Trainable params: {trainable_params:,} / {total_params:,} "
+        f"({trainable_params / max(1, total_params) * 100:.2f}%)"
+    )
+
+    trainable = [p for p in model.parameters() if p.requires_grad]
+    optimizer = torch.optim.AdamW(trainable, lr=cfg.lr, weight_decay=cfg.weight_decay)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
         optimizer, T_max=cfg.epochs,
     )
-    scaler = torch.cuda.amp.GradScaler() if (cfg.use_amp and device.type == "cuda") else None
+
+    if cfg.use_amp and device.type == "cuda":
+        try:
+            scaler = torch.amp.GradScaler("cuda")
+        except (AttributeError, TypeError):
+            scaler = torch.cuda.amp.GradScaler()
+    else:
+        scaler = None
 
     best_pat_acc = -1.0
+    best_val_loss = float("inf")
     best_path = out_dir / "best.pt"
     history = []
     patience = 0
 
     for epoch in range(cfg.epochs):
+        # Mở khóa (Unfreeze) sau khi hoàn thành số epoch warmup
+        if cfg.freeze_epochs > 0 and epoch == cfg.freeze_epochs and currently_frozen:
+            print(f"\n[train] >>> Epoch {epoch}: Mở khóa (Unfreeze) toàn bộ Backbone để Fine-Tuning vi sai! <<<")
+            _set_backbone_freeze(model, freeze=False)
+            currently_frozen = False
+            # Learning rate vi sai: Backbone học chậm (0.1x) để giữ đặc trưng ImageNet, Head học theo cfg.lr
+            optimizer = torch.optim.AdamW([
+                {"params": model.backbone.parameters(), "lr": cfg.lr * 0.1},
+                {"params": model.head.parameters(), "lr": cfg.lr},
+            ], weight_decay=cfg.weight_decay)
+            scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+                optimizer, T_max=max(1, cfg.epochs - cfg.freeze_epochs),
+            )
+            total_trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+            print(f"[train] Số tham số huấn luyện hiện tại: {total_trainable:,} (100% mở khóa)\n")
+
         t0 = time.time()
         tr_loss, tr_img, tr_pat = _run_epoch(
             model, train_loader, optimizer=optimizer, scaler=scaler,
-            device=device, train=True,
+            device=device, train=True, freeze_backbone=currently_frozen,
+            grad_clip=cfg.grad_clip,
         )
         va_loss, va_img, va_pat = _run_epoch(
             model, val_loader, optimizer=None, scaler=None,
@@ -308,17 +432,26 @@ def train(cfg: TrainConfig) -> dict:
             f"({dt:.1f}s)"
         )
 
+        is_best = False
         if va_pat > best_pat_acc:
+            is_best = True
+        elif va_pat == best_pat_acc and va_loss < best_val_loss:
+            is_best = True
+
+        if is_best:
             best_pat_acc = va_pat
+            best_val_loss = va_loss
             patience = 0
             _save_checkpoint({
                 "state_dict": model.state_dict(),
                 "config": asdict(cfg),
                 "spec": asdict(spec),
                 "val_pat_acc": va_pat,
+                "val_loss": va_loss,
                 "epoch": epoch,
             }, best_path)
-            print(f"  --> Đã lưu best.pt (val_pat_acc={best_pat_acc:.4f})")
+            print(f"  --> Đã lưu best.pt (val_pat_acc={best_pat_acc:.4f}, val_loss={best_val_loss:.4f})")
+            _sync_files(out_dir, cfg.sync_dir, ["best.pt", "config.json", "history.csv"])
         else:
             patience += 1
 
@@ -332,6 +465,8 @@ def train(cfg: TrainConfig) -> dict:
             "epoch": epoch,
         }, out_dir / "last.pt")
         pd.DataFrame(history).to_csv(out_dir / "history.csv", index=False)
+        _plot_training_curves(history, out_dir / "training_curves.png", cfg.backbone)
+        _sync_files(out_dir, cfg.sync_dir, ["last.pt", "history.csv", "training_curves.png"])
         if patience >= cfg.early_stop_patience:
             print(f"[train] early stopping at epoch {epoch} "
                   f"(best val pat_acc={best_pat_acc:.3f})")
@@ -355,6 +490,8 @@ def train(cfg: TrainConfig) -> dict:
     }
     with open(out_dir / "summary.json", "w") as f:
         json.dump(summary, f, indent=2)
+    _plot_training_curves(history, out_dir / "training_curves.png", cfg.backbone)
+    _sync_files(out_dir, cfg.sync_dir, ["best.pt", "last.pt", "history.csv", "config.json", "summary.json", "training_curves.png"])
     return summary
 
 
@@ -376,11 +513,19 @@ def _parse_args(argv: Sequence[str] | None = None) -> TrainConfig:
     p.add_argument("--val-size", type=float, default=0.15)
     p.add_argument("--test-size", type=float, default=0.15)
     p.add_argument("--seed", type=int, default=42)
-    p.add_argument("--num-workers", type=int, default=4)
+    p.add_argument("--num-workers", type=int, default=2)
     p.add_argument("--no-stain-norm", action="store_true")
     p.add_argument("--stain-ref", type=str, default=None)
     p.add_argument("--no-amp", action="store_true")
     p.add_argument("--early-stop-patience", type=int, default=8)
+    p.add_argument("--freeze-backbone", action="store_true",
+                   help="Freeze backbone weights completely (Linear Probing / Feature Extraction).")
+    p.add_argument("--freeze-epochs", type=int, default=0,
+                   help="Freeze backbone for N initial epochs (head warmup) before unfreezing for fine-tuning.")
+    p.add_argument("--grad-clip", type=float, default=1.0,
+                   help="Maximum gradient norm for gradient clipping (0 to disable).")
+    p.add_argument("--sync-dir", type=str, default=None,
+                   help="Directory to continuously backup best.pt, last.pt, history.csv (e.g. Google Drive folder).")
     args = p.parse_args(argv)
     return TrainConfig(
         data_root=args.data_root,
@@ -401,6 +546,10 @@ def _parse_args(argv: Sequence[str] | None = None) -> TrainConfig:
         stain_ref=args.stain_ref,
         use_amp=not args.no_amp,
         early_stop_patience=args.early_stop_patience,
+        freeze_backbone=args.freeze_backbone,
+        freeze_epochs=args.freeze_epochs,
+        grad_clip=args.grad_clip,
+        sync_dir=args.sync_dir,
     )
 
 

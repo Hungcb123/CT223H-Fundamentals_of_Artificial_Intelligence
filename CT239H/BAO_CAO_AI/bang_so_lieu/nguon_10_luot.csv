@@ -1,0 +1,11 @@
+model,model_name,strategy,schedule_version,test_loss,test_img_acc,test_pat_acc,best_val_pat_acc,epochs_run,best_epoch,best_val_loss,mean_epoch_secs,total_train_secs,source
+convnext_tiny,ConvNeXt-Tiny,warmup,warmup,0.44240481345301014,0.8806552262090483,0.9230769230769231,1.0,19,8,0.1125466091047712,166.36315789473684,3160.9,notebooks/5_selected_models/convnext_tiny/convnext_tiny
+caformer_s18,CAFormer-S18,warmup,warmup,0.5131067385147514,0.8424336973478939,0.8461538461538461,1.0,25,17,0.1747907764196022,161.396,4034.8999999999996,notebooks/5_selected_models/caformer_s18
+mobilenetv4_medium,MobileNetV4-Medium,warmup,warmup,0.4285473009795183,0.8120124804992199,0.8461538461538461,1.0,18,7,0.2275047296272932,240.45000000000002,4328.1,notebooks/5_selected_models/mobilenetv4_medium/mobilenetv4_medium
+eva02_tiny,EVA02-Tiny,warmup,warmup,0.48762703987707307,0.8104524180967239,0.7692307692307693,1.0,19,6,0.1218390933805708,155.23157894736843,2949.4,notebooks/5_selected_models/eva02_tiny
+resnet50,ResNet-50,warmup,warmup,0.5005438087882936,0.7737909516380655,0.7692307692307693,1.0,13,4,0.2094136812860517,174.53846153846155,2269.0,notebooks/5_selected_models/resnet50
+convnext_tiny,ConvNeXt-Tiny,gradual,legacy,0.3440161555102487,0.8510140405616224,0.8461538461538461,1.0,20,8,0.1446490618476022,163.595,3271.9,notebooks/gradual_unfreezing/result/gradual_convnext_tiny
+caformer_s18,CAFormer-S18,gradual,legacy,0.492007677877749,0.7761310452418096,0.8461538461538461,1.0,20,14,0.2269294070820075,167.23000000000005,3344.600000000001,notebooks/gradual_unfreezing/result/gradual_caformer_s18
+mobilenetv4_medium,MobileNetV4-Medium,gradual,legacy,0.5390096756973988,0.7238689547581904,0.8461538461538461,1.0,20,9,0.3124144157635713,159.99,3199.8,notebooks/gradual_unfreezing/result/gradual_mobilenetv4_medium
+eva02_tiny,EVA02-Tiny,gradual,legacy,0.6270319181327328,0.7168486739469578,0.6923076923076923,1.0,20,13,0.4584196379810779,157.45499999999998,3149.1,notebooks/gradual_unfreezing/result/gradual_eva02_tiny
+resnet50,ResNet-50,gradual,complete_v1,0.5969270482636093,0.6903276131045242,0.7692307692307693,1.0,20,11,0.3617988865357974,184.12,3682.4,notebooks/missing/missing_v1/gradual_resnet50

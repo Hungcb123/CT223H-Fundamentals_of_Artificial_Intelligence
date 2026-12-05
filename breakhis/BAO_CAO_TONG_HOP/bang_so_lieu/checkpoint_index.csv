@@ -1,0 +1,25 @@
+run,checkpoint,repo_path,size_bytes
+warmup_convnext_tiny,best.pt,notebooks/5_selected_models/convnext_tiny/convnext_tiny/best.pt,111361235
+warmup_convnext_tiny,last.pt,notebooks/5_selected_models/convnext_tiny/convnext_tiny/last.pt,111361235
+warmup_caformer_s18,best.pt,notebooks/5_selected_models/caformer_s18/best.pt,93050603
+warmup_caformer_s18,last.pt,notebooks/5_selected_models/caformer_s18/last.pt,93050603
+warmup_mobilenetv4_medium,best.pt,notebooks/5_selected_models/mobilenetv4_medium/mobilenetv4_medium/best.pt,34200479
+warmup_mobilenetv4_medium,last.pt,notebooks/5_selected_models/mobilenetv4_medium/mobilenetv4_medium/last.pt,34200479
+warmup_eva02_tiny,best (4).pt,notebooks/5_selected_models/eva02_tiny/best (4).pt,22075767
+warmup_eva02_tiny,last.pt,notebooks/5_selected_models/eva02_tiny/last.pt,22075767
+warmup_resnet50,best.pt,notebooks/5_selected_models/resnet50/best.pt,94374399
+warmup_resnet50,last.pt,notebooks/5_selected_models/resnet50/last.pt,94374399
+gradual_convnext_tiny,best.pt,notebooks/gradual_unfreezing/result/gradual_convnext_tiny/best.pt,111348639
+gradual_convnext_tiny,last.pt,notebooks/gradual_unfreezing/result/gradual_convnext_tiny/last.pt,111348639
+gradual_caformer_s18,best.pt,notebooks/gradual_unfreezing/result/gradual_caformer_s18/best.pt,93039611
+gradual_caformer_s18,last.pt,notebooks/gradual_unfreezing/result/gradual_caformer_s18/last.pt,93039611
+gradual_mobilenetv4_medium,best.pt,notebooks/gradual_unfreezing/result/gradual_mobilenetv4_medium/best.pt,34173789
+gradual_mobilenetv4_medium,last.pt,notebooks/gradual_unfreezing/result/gradual_mobilenetv4_medium/last.pt,34173789
+gradual_eva02_tiny,best.pt,notebooks/gradual_unfreezing/result/gradual_eva02_tiny/best.pt,22064441
+gradual_eva02_tiny,last.pt,notebooks/gradual_unfreezing/result/gradual_eva02_tiny/last.pt,22064441
+gradual_resnet50,best.pt,notebooks/missing/missing_v1/gradual_resnet50/best.pt,94355885
+gradual_resnet50,last.pt,notebooks/missing/missing_v1/gradual_resnet50/last.pt,94355885
+efficientnet_b3_binary_all,best.pt,models/efficientnet_b3_binary_all/best.pt,43329847
+efficientnet_b3_subtype_all,best.pt,models/efficientnet_b3_subtype_all/best.pt,43366711
+resnet50_binary_all,best.pt,models/resnet50_binary_all/best.pt,94356717
+resnet50_subtype_all,best.pt,models/resnet50_subtype_all/best.pt,94405869

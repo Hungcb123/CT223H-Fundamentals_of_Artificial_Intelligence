@@ -1,0 +1,29 @@
+{
+  "data_root": "/content/breakhis/data/BreaKHis_v1/BreaKHis_v1",
+  "out_dir": "models/convnext_tiny",
+  "backbone": "convnext_tiny",
+  "task": "binary",
+  "magnifications": [
+    40,
+    100,
+    200,
+    400
+  ],
+  "epochs": 25,
+  "batch_size": 32,
+  "lr": 0.00015,
+  "weight_decay": 0.001,
+  "dropout": 0.25,
+  "val_size": 0.15,
+  "test_size": 0.15,
+  "seed": 42,
+  "num_workers": 2,
+  "use_stain_norm": false,
+  "stain_ref": null,
+  "use_amp": true,
+  "early_stop_patience": 10,
+  "freeze_backbone": false,
+  "freeze_epochs": 2,
+  "grad_clip": 1.0,
+  "sync_dir": "/content/drive/MyDrive/breakhis_backup/convnext_tiny"
+}

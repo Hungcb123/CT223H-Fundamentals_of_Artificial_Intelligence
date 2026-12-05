@@ -36,12 +36,12 @@ class ShortestPathProblem(SearchProblem):
 
     def startState(self) -> State:
         # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        return State(self.startLocation)
         # END_YOUR_CODE
 
     def isEnd(self, state: State) -> bool:
         # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        return self.endTag in self.cityMap.tags[state.location]
         # END_YOUR_CODE
 
     def actionSuccessorsAndCosts(self, state: State) -> List[Tuple[str, State, float]]:
@@ -52,7 +52,10 @@ class ShortestPathProblem(SearchProblem):
         string represents a transition from the current location to that new location.
         """
         # BEGIN_YOUR_CODE (our solution is 7 lines of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        successors = []
+        for nextLocation, cost in self.cityMap.distances[state.location].items():
+            successors.append((nextLocation, State(nextLocation), cost))
+        return successors
         # END_YOUR_CODE
 
 
@@ -75,7 +78,8 @@ def getStanfordShortestPathProblem() -> ShortestPathProblem:
     cityMap = createStanfordMap()
 
     # BEGIN_YOUR_CODE (our solution is 2 lines of code, but don't worry if you deviate from this)
-    raise Exception("Not implemented yet")
+    startLocation = locationFromTag(makeTag("landmark", "gates"), cityMap)
+    endTag = makeTag("landmark", "hoover_tower")
     # END_YOUR_CODE
     return ShortestPathProblem(startLocation, endTag, cityMap)
 
@@ -107,17 +111,27 @@ class WaypointsShortestPathProblem(SearchProblem):
 
     def startState(self) -> State:
         # BEGIN_YOUR_CODE (our solution is 6 lines of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        startTags = self.cityMap.tags[self.startLocation]
+        rem = tuple(tag for tag in self.waypointTags if tag not in startTags)
+        return State(self.startLocation, rem)
         # END_YOUR_CODE
 
     def isEnd(self, state: State) -> bool:
         # BEGIN_YOUR_CODE (our solution is 5 lines of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        return len(state.memory) == 0 and self.endTag in self.cityMap.tags[state.location]
         # END_YOUR_CODE
 
     def actionSuccessorsAndCosts(self, state: State) -> List[Tuple[str, State, float]]:
         # BEGIN_YOUR_CODE (our solution is 17 lines of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        successors = []
+        for nextLocation, cost in self.cityMap.distances[state.location].items():
+            if not state.memory:
+                newMemory = state.memory
+            else:
+                nextTags = self.cityMap.tags[nextLocation]
+                newMemory = tuple(tag for tag in state.memory if tag not in nextTags)
+            successors.append((nextLocation, State(nextLocation, newMemory), cost))
+        return successors
         # END_YOUR_CODE
 
 
@@ -135,7 +149,9 @@ def getStanfordWaypointsShortestPathProblem() -> WaypointsShortestPathProblem:
     """
     cityMap = createStanfordMap()
     # BEGIN_YOUR_CODE (our solution is 4 lines of code, but don't worry if you deviate from this)
-    raise Exception("Not implemented yet")
+    startLocation = locationFromTag(makeTag("landmark", "gates"), cityMap)
+    waypointTags = [makeTag("landmark", "oval"), makeTag("landmark", "memorial_church")]
+    endTag = makeTag("landmark", "hoover_tower")
     # END_YOUR_CODE
     return WaypointsShortestPathProblem(startLocation, waypointTags, endTag, cityMap)
 
@@ -158,17 +174,23 @@ def aStarReduction(problem: SearchProblem, heuristic: Heuristic) -> SearchProble
     class NewSearchProblem(SearchProblem):
         def startState(self) -> State:
             # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-            raise Exception("Not implemented yet")
+            return problem.startState()
             # END_YOUR_CODE
 
         def isEnd(self, state: State) -> bool:
             # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-            raise Exception("Not implemented yet")
+            return problem.isEnd(state)
             # END_YOUR_CODE
 
         def actionSuccessorsAndCosts(self, state: State) -> List[Tuple[str, State, float]]:
             # BEGIN_YOUR_CODE (our solution is 8 lines of code, but don't worry if you deviate from this)
-            raise Exception("Not implemented yet")
+            successors = []
+            h_state = heuristic.evaluate(state)
+            for action, succState, cost in problem.actionSuccessorsAndCosts(state):
+                h_succ = heuristic.evaluate(succState)
+                newCost = cost + h_succ - h_state
+                successors.append((action, succState, newCost))
+            return successors
             # END_YOUR_CODE
 
     return NewSearchProblem()
@@ -189,12 +211,19 @@ class StraightLineHeuristic(Heuristic):
 
         # Precompute
         # BEGIN_YOUR_CODE (our solution is 5 lines of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        self.endGeoLocations = [
+            self.cityMap.geoLocations[loc]
+            for loc, tags in self.cityMap.tags.items()
+            if self.endTag in tags
+        ]
         # END_YOUR_CODE
 
     def evaluate(self, state: State) -> float:
         # BEGIN_YOUR_CODE (our solution is 6 lines of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        if not self.endGeoLocations:
+            return 0.0
+        curGeo = self.cityMap.geoLocations[state.location]
+        return min(computeDistance(curGeo, endGeo) for endGeo in self.endGeoLocations)
         # END_YOUR_CODE
 
 
@@ -221,7 +250,7 @@ class NoWaypointsHeuristic(Heuristic):
                 Return special "END" state
                 """
                 # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-                raise Exception("Not implemented yet")
+                return State("END")
                 # END_YOUR_CODE
 
             def isEnd(self, state: State) -> bool:
@@ -231,7 +260,7 @@ class NoWaypointsHeuristic(Heuristic):
                 UCS will exhaustively compute costs to *all* other states.
                 """
                 # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-                raise Exception("Not implemented yet")
+                return False
                 # END_YOUR_CODE
 
             def actionSuccessorsAndCosts(
@@ -242,7 +271,15 @@ class NoWaypointsHeuristic(Heuristic):
                 # (i.e, we connect the special location "END" with cost 0 to all locations with endTag)
                 # Else, return all the successors of current location and their corresponding distances according to the cityMap
                 # BEGIN_YOUR_CODE (our solution is 14 lines of code, but don't worry if you deviate from this)
-                raise Exception("Not implemented yet")
+                successors = []
+                if state.location == "END":
+                    for loc, tags in cityMap.tags.items():
+                        if endTag in tags:
+                            successors.append((loc, State(loc), 0.0))
+                else:
+                    for nextLoc, cost in cityMap.distances[state.location].items():
+                        successors.append((nextLoc, State(nextLoc), cost))
+                return successors
                 # END_YOUR_CODE
 
         # Call UCS.solve on our `ReverseShortestPathProblem` instance. Because there is
@@ -250,7 +287,8 @@ class NoWaypointsHeuristic(Heuristic):
         # compute costs to *all* other states.
 
         # BEGIN_YOUR_CODE (our solution is 2 lines of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        ucs = UniformCostSearch(verbose=0)
+        ucs.solve(ReverseShortestPathProblem())
         # END_YOUR_CODE
 
         # Now that we've exhaustively computed costs from any valid "end" location
@@ -259,10 +297,10 @@ class NoWaypointsHeuristic(Heuristic):
         #   > Note that we're making a critical assumption here: costs are symmetric!
 
         # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        self.pastCosts = ucs.pastCosts
         # END_YOUR_CODE
 
     def evaluate(self, state: State) -> float:
         # BEGIN_YOUR_CODE (our solution is 1 line of code, but don't worry if you deviate from this)
-        raise Exception("Not implemented yet")
+        return self.pastCosts.get(state.location, 0.0)
         # END_YOUR_CODE

@@ -1,0 +1,10 @@
+model,timm_name,input_size,total_params,backbone_params,head_params,feature_dim,output_dim,torch_version,timm_version,evidence
+resnet50,resnet50,224,23512130,23508032,4098,2048,2,2.6.0+cu124,1.0.29,checkpoint_keys_shapes_verified
+convnext_tiny,convnext_tiny,224,27821666,27820128,1538,768,2,2.6.0+cu124,1.0.29,checkpoint_keys_shapes_verified
+caformer_s18,caformer_s18,224,23238962,23237936,1026,512,2,2.6.0+cu124,1.0.29,checkpoint_keys_shapes_verified
+eva02_tiny,eva02_tiny_patch14_224,224,5502530,5502144,386,192,2,2.6.0+cu124,1.0.29,checkpoint_keys_shapes_verified
+swin_tiny,swin_tiny_patch4_window7_224,224,27520892,27519354,1538,768,2,2.6.0+cu124,1.0.29,reference_reconstruction
+deit3_small,deit3_small_patch16_224,224,21675266,21674496,770,384,2,2.6.0+cu124,1.0.29,reference_reconstruction
+maxvit_tiny,maxvit_tiny_tf_224,224,30404554,30403528,1026,512,2,2.6.0+cu124,1.0.29,reference_reconstruction
+convnextv2_tiny,convnextv2_tiny,224,27868034,27866496,1538,768,2,2.6.0+cu124,1.0.29,reference_reconstruction
+mobilenetv4_medium,mobilenetv4_conv_medium,224,8437074,8434512,2562,1280,2,2.6.0+cu124,1.0.29,checkpoint_keys_shapes_verified

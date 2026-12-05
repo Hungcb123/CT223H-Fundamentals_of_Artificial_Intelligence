@@ -1,0 +1,11 @@
+run,split_check,source
+warmup_convnext_tiny,not_available,
+warmup_caformer_s18,not_available,
+warmup_mobilenetv4_medium,not_available,
+warmup_eva02_tiny,exact_match_no_patient_leakage,notebooks/5_selected_models/eva02_tiny/splits_seed42.parquet
+warmup_resnet50,not_available,
+gradual_convnext_tiny,not_available,
+gradual_caformer_s18,not_available,
+gradual_mobilenetv4_medium,not_available,
+gradual_eva02_tiny,not_available,
+gradual_resnet50,exact_match_no_patient_leakage,notebooks/missing/missing_v1/gradual_resnet50/splits_seed42.parquet

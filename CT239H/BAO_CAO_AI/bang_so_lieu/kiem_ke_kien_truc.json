@@ -1,0 +1,841 @@
+[
+  {
+    "model": "resnet50",
+    "timm_name": "resnet50",
+    "input_size": 224,
+    "total_params": 23512130,
+    "backbone_params": 23508032,
+    "head_params": 4098,
+    "feature_dim": 2048,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "checkpoint_keys_shapes_verified",
+    "checkpoints": [
+      {
+        "strategy": "warmup",
+        "path": "breakhis/notebooks/5_selected_models/resnet50/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 23512130,
+        "state_tensor_elements_including_buffers": 23565303
+      },
+      {
+        "strategy": "gradual",
+        "path": "breakhis/notebooks/missing/missing_v1/gradual_resnet50/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 23512130,
+        "state_tensor_elements_including_buffers": 23565303
+      }
+    ],
+    "modules": [
+      {
+        "name": "conv1",
+        "type": "Conv2d",
+        "params": 9408
+      },
+      {
+        "name": "bn1",
+        "type": "BatchNorm2d",
+        "params": 128
+      },
+      {
+        "name": "act1",
+        "type": "ReLU",
+        "params": 0
+      },
+      {
+        "name": "maxpool",
+        "type": "MaxPool2d",
+        "params": 0
+      },
+      {
+        "name": "layer1",
+        "type": "Sequential",
+        "params": 215808
+      },
+      {
+        "name": "layer2",
+        "type": "Sequential",
+        "params": 1219584
+      },
+      {
+        "name": "layer3",
+        "type": "Sequential",
+        "params": 7098368
+      },
+      {
+        "name": "layer4",
+        "type": "Sequential",
+        "params": 14964736
+      },
+      {
+        "name": "global_pool",
+        "type": "SelectAdaptivePool2d",
+        "params": 0
+      },
+      {
+        "name": "fc",
+        "type": "Identity",
+        "params": 0
+      }
+    ]
+  },
+  {
+    "model": "convnext_tiny",
+    "timm_name": "convnext_tiny",
+    "input_size": 224,
+    "total_params": 27821666,
+    "backbone_params": 27820128,
+    "head_params": 1538,
+    "feature_dim": 768,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "checkpoint_keys_shapes_verified",
+    "checkpoints": [
+      {
+        "strategy": "warmup",
+        "path": "breakhis/notebooks/5_selected_models/convnext_tiny/convnext_tiny/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 27821666,
+        "state_tensor_elements_including_buffers": 27821666
+      },
+      {
+        "strategy": "gradual",
+        "path": "breakhis/notebooks/gradual_unfreezing/result/gradual_convnext_tiny/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 27821666,
+        "state_tensor_elements_including_buffers": 27821666
+      }
+    ],
+    "modules": [
+      {
+        "name": "stem",
+        "type": "Sequential",
+        "params": 4896
+      },
+      {
+        "name": "stages",
+        "type": "Sequential",
+        "params": 27813696,
+        "items": [
+          {
+            "index": 0,
+            "type": "ConvNeXtStage",
+            "depth": 3,
+            "params": 237888
+          },
+          {
+            "index": 1,
+            "type": "ConvNeXtStage",
+            "depth": 3,
+            "params": 992256
+          },
+          {
+            "index": 2,
+            "type": "ConvNeXtStage",
+            "depth": 9,
+            "params": 11112960
+          },
+          {
+            "index": 3,
+            "type": "ConvNeXtStage",
+            "depth": 3,
+            "params": 15470592
+          }
+        ]
+      },
+      {
+        "name": "norm_pre",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "head",
+        "type": "NormMlpClassifierHead",
+        "params": 1536
+      }
+    ]
+  },
+  {
+    "model": "caformer_s18",
+    "timm_name": "caformer_s18",
+    "input_size": 224,
+    "total_params": 23238962,
+    "backbone_params": 23237936,
+    "head_params": 1026,
+    "feature_dim": 512,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "checkpoint_keys_shapes_verified",
+    "checkpoints": [
+      {
+        "strategy": "warmup",
+        "path": "breakhis/notebooks/5_selected_models/caformer_s18/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 23238962,
+        "state_tensor_elements_including_buffers": 23238962
+      },
+      {
+        "strategy": "gradual",
+        "path": "breakhis/notebooks/gradual_unfreezing/result/gradual_caformer_s18/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 23238962,
+        "state_tensor_elements_including_buffers": 23238962
+      }
+    ],
+    "modules": [
+      {
+        "name": "stem",
+        "type": "Stem",
+        "params": 9536
+      },
+      {
+        "name": "stages",
+        "type": "Sequential",
+        "params": 23227376,
+        "items": [
+          {
+            "index": 0,
+            "type": "MetaFormerStage",
+            "depth": 3,
+            "params": 166668
+          },
+          {
+            "index": 1,
+            "type": "MetaFormerStage",
+            "depth": 3,
+            "params": 702156
+          },
+          {
+            "index": 2,
+            "type": "MetaFormerStage",
+            "depth": 9,
+            "params": 11439826
+          },
+          {
+            "index": 3,
+            "type": "MetaFormerStage",
+            "depth": 3,
+            "params": 10918726
+          }
+        ]
+      },
+      {
+        "name": "head",
+        "type": "Sequential",
+        "params": 1024
+      }
+    ]
+  },
+  {
+    "model": "eva02_tiny",
+    "timm_name": "eva02_tiny_patch14_224",
+    "input_size": 224,
+    "total_params": 5502530,
+    "backbone_params": 5502144,
+    "head_params": 386,
+    "feature_dim": 192,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "checkpoint_keys_shapes_verified",
+    "checkpoints": [
+      {
+        "strategy": "warmup",
+        "path": "breakhis/notebooks/5_selected_models/eva02_tiny/best (4).pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 5502530,
+        "state_tensor_elements_including_buffers": 5502530
+      },
+      {
+        "strategy": "gradual",
+        "path": "breakhis/notebooks/gradual_unfreezing/result/gradual_eva02_tiny/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 5502530,
+        "state_tensor_elements_including_buffers": 5502530
+      }
+    ],
+    "modules": [
+      {
+        "name": "patch_embed",
+        "type": "PatchEmbed",
+        "params": 113088
+      },
+      {
+        "name": "pos_drop",
+        "type": "Dropout",
+        "params": 0
+      },
+      {
+        "name": "rope",
+        "type": "RotaryEmbeddingCat",
+        "params": 0
+      },
+      {
+        "name": "norm_pre",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "blocks",
+        "type": "ModuleList",
+        "params": 5339136,
+        "items": [
+          {
+            "index": 0,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 1,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 2,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 3,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 4,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 5,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 6,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 7,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 8,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 9,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 10,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          },
+          {
+            "index": 11,
+            "type": "EvaBlock",
+            "depth": null,
+            "params": 444928
+          }
+        ]
+      },
+      {
+        "name": "norm",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "fc_norm",
+        "type": "LayerNorm",
+        "params": 384
+      },
+      {
+        "name": "head_drop",
+        "type": "Dropout",
+        "params": 0
+      },
+      {
+        "name": "head",
+        "type": "Identity",
+        "params": 0
+      }
+    ]
+  },
+  {
+    "model": "swin_tiny",
+    "timm_name": "swin_tiny_patch4_window7_224",
+    "input_size": 224,
+    "total_params": 27520892,
+    "backbone_params": 27519354,
+    "head_params": 1538,
+    "feature_dim": 768,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "reference_reconstruction",
+    "checkpoints": [],
+    "modules": [
+      {
+        "name": "patch_embed",
+        "type": "PatchEmbed",
+        "params": 4896
+      },
+      {
+        "name": "layers",
+        "type": "Sequential",
+        "params": 27512922,
+        "items": [
+          {
+            "index": 0,
+            "type": "SwinTransformerStage",
+            "depth": 2,
+            "params": 224694
+          },
+          {
+            "index": 1,
+            "type": "SwinTransformerStage",
+            "depth": 2,
+            "params": 966252
+          },
+          {
+            "index": 2,
+            "type": "SwinTransformerStage",
+            "depth": 6,
+            "params": 10955400
+          },
+          {
+            "index": 3,
+            "type": "SwinTransformerStage",
+            "depth": 2,
+            "params": 15366576
+          }
+        ]
+      },
+      {
+        "name": "norm",
+        "type": "LayerNorm",
+        "params": 1536
+      },
+      {
+        "name": "head",
+        "type": "ClassifierHead",
+        "params": 0
+      }
+    ]
+  },
+  {
+    "model": "deit3_small",
+    "timm_name": "deit3_small_patch16_224",
+    "input_size": 224,
+    "total_params": 21675266,
+    "backbone_params": 21674496,
+    "head_params": 770,
+    "feature_dim": 384,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "reference_reconstruction",
+    "checkpoints": [],
+    "modules": [
+      {
+        "name": "patch_embed",
+        "type": "PatchEmbed",
+        "params": 295296
+      },
+      {
+        "name": "pos_drop",
+        "type": "Dropout",
+        "params": 0
+      },
+      {
+        "name": "patch_drop",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "norm_pre",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "blocks",
+        "type": "Sequential",
+        "params": 21302784,
+        "items": [
+          {
+            "index": 0,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 1,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 2,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 3,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 4,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 5,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 6,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 7,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 8,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 9,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 10,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          },
+          {
+            "index": 11,
+            "type": "Block",
+            "depth": null,
+            "params": 1775232
+          }
+        ]
+      },
+      {
+        "name": "norm",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "fc_norm",
+        "type": "LayerNorm",
+        "params": 768
+      },
+      {
+        "name": "head_drop",
+        "type": "Dropout",
+        "params": 0
+      },
+      {
+        "name": "head",
+        "type": "Identity",
+        "params": 0
+      }
+    ]
+  },
+  {
+    "model": "maxvit_tiny",
+    "timm_name": "maxvit_tiny_tf_224",
+    "input_size": 224,
+    "total_params": 30404554,
+    "backbone_params": 30403528,
+    "head_params": 1026,
+    "feature_dim": 512,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "reference_reconstruction",
+    "checkpoints": [],
+    "modules": [
+      {
+        "name": "stem",
+        "type": "Stem",
+        "params": 38848
+      },
+      {
+        "name": "stages",
+        "type": "Sequential",
+        "params": 30101000,
+        "items": [
+          {
+            "index": 0,
+            "type": "MaxxVitStage",
+            "depth": 2,
+            "params": 290792
+          },
+          {
+            "index": 1,
+            "type": "MaxxVitStage",
+            "depth": 2,
+            "params": 1114064
+          },
+          {
+            "index": 2,
+            "type": "MaxxVitStage",
+            "depth": 5,
+            "params": 11165456
+          },
+          {
+            "index": 3,
+            "type": "MaxxVitStage",
+            "depth": 2,
+            "params": 17530688
+          }
+        ]
+      },
+      {
+        "name": "norm",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "head",
+        "type": "NormMlpClassifierHead",
+        "params": 263680
+      }
+    ]
+  },
+  {
+    "model": "convnextv2_tiny",
+    "timm_name": "convnextv2_tiny",
+    "input_size": 224,
+    "total_params": 27868034,
+    "backbone_params": 27866496,
+    "head_params": 1538,
+    "feature_dim": 768,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "reference_reconstruction",
+    "checkpoints": [],
+    "modules": [
+      {
+        "name": "stem",
+        "type": "Sequential",
+        "params": 4896
+      },
+      {
+        "name": "stages",
+        "type": "Sequential",
+        "params": 27860064,
+        "items": [
+          {
+            "index": 0,
+            "type": "ConvNeXtStage",
+            "depth": 3,
+            "params": 239904
+          },
+          {
+            "index": 1,
+            "type": "ConvNeXtStage",
+            "depth": 3,
+            "params": 996288
+          },
+          {
+            "index": 2,
+            "type": "ConvNeXtStage",
+            "depth": 9,
+            "params": 11137152
+          },
+          {
+            "index": 3,
+            "type": "ConvNeXtStage",
+            "depth": 3,
+            "params": 15486720
+          }
+        ]
+      },
+      {
+        "name": "norm_pre",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "head",
+        "type": "NormMlpClassifierHead",
+        "params": 1536
+      }
+    ]
+  },
+  {
+    "model": "mobilenetv4_medium",
+    "timm_name": "mobilenetv4_conv_medium",
+    "input_size": 224,
+    "total_params": 8437074,
+    "backbone_params": 8434512,
+    "head_params": 2562,
+    "feature_dim": 1280,
+    "output_dim": 2,
+    "torch_version": "2.6.0+cu124",
+    "timm_version": "1.0.29",
+    "evidence": "checkpoint_keys_shapes_verified",
+    "checkpoints": [
+      {
+        "strategy": "warmup",
+        "path": "breakhis/notebooks/5_selected_models/mobilenetv4_medium/mobilenetv4_medium/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 8437074,
+        "state_tensor_elements_including_buffers": 8505055
+      },
+      {
+        "strategy": "gradual",
+        "path": "breakhis/notebooks/gradual_unfreezing/result/gradual_mobilenetv4_medium/best.pt",
+        "keys_and_shapes_match": true,
+        "missing_keys": [],
+        "extra_keys": [],
+        "shape_mismatches": [],
+        "parameter_count_by_model_keys": 8437074,
+        "state_tensor_elements_including_buffers": 8505055
+      }
+    ],
+    "modules": [
+      {
+        "name": "conv_stem",
+        "type": "Conv2d",
+        "params": 864
+      },
+      {
+        "name": "bn1",
+        "type": "BatchNormAct2d",
+        "params": 64
+      },
+      {
+        "name": "blocks",
+        "type": "Sequential",
+        "params": 7202224,
+        "items": [
+          {
+            "index": 0,
+            "type": "Sequential",
+            "depth": 1,
+            "params": 43360
+          },
+          {
+            "index": 1,
+            "type": "Sequential",
+            "depth": 2,
+            "params": 59552
+          },
+          {
+            "index": 2,
+            "type": "Sequential",
+            "depth": 8,
+            "params": 1521040
+          },
+          {
+            "index": 3,
+            "type": "Sequential",
+            "depth": 11,
+            "params": 5330592
+          },
+          {
+            "index": 4,
+            "type": "Sequential",
+            "depth": 1,
+            "params": 247680
+          }
+        ]
+      },
+      {
+        "name": "global_pool",
+        "type": "SelectAdaptivePool2d",
+        "params": 0
+      },
+      {
+        "name": "conv_head",
+        "type": "Conv2d",
+        "params": 1228800
+      },
+      {
+        "name": "norm_head",
+        "type": "BatchNormAct2d",
+        "params": 2560
+      },
+      {
+        "name": "act2",
+        "type": "Identity",
+        "params": 0
+      },
+      {
+        "name": "flatten",
+        "type": "Flatten",
+        "params": 0
+      },
+      {
+        "name": "classifier",
+        "type": "Identity",
+        "params": 0
+      }
+    ]
+  }
+]

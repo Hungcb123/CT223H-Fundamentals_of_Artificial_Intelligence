@@ -1,0 +1,28 @@
+{
+  "data_root": "/content/breakhis/data/BreaKHis_v1/BreaKHis_v1",
+  "out_dir": "models/gradual_eva02_tiny",
+  "backbone": "eva02_tiny",
+  "task": "binary",
+  "magnifications": [
+    40,
+    100,
+    200,
+    400
+  ],
+  "epochs": 20,
+  "batch_size": 32,
+  "lr": 8e-05,
+  "weight_decay": 0.02,
+  "dropout": 0.3,
+  "val_size": 0.15,
+  "test_size": 0.15,
+  "seed": 42,
+  "num_workers": 2,
+  "use_stain_norm": false,
+  "stain_ref": null,
+  "use_amp": true,
+  "early_stop_patience": 20,
+  "grad_clip": 1.0,
+  "sync_dir": "/content/drive/MyDrive/breakhis_backup/gradual_eva02_tiny",
+  "unfreeze_every": 4
+}

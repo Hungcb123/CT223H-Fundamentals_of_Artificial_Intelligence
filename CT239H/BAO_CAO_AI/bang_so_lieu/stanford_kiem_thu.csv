@@ -1,0 +1,37 @@
+part_id,group,kind,description,took_s,max_s,score
+2a-1-basic,2a,basic,shortest path on small grid,0.000212,1.0,0.5/0.5 points
+2a-2-basic,2a,basic,shortest path with multiple end locations,0.007377,1.0,0.5/0.5 points
+2a-3-hidden,2a,hidden,shortest path with larger grid,0.147281,1.0,???/0.5 points (hidden test ungraded)
+2a-4-basic,2a,basic,basic shortest path test case (2a-4),0.006633,1.0,0.5/0.5 points
+2a-5-basic,2a,basic,basic shortest path test case (2a-5),0.007497,1.0,0.5/0.5 points
+2a-6-basic,2a,basic,basic shortest path test case (2a-6),0.014847,1.0,0.5/0.5 points
+2a-7-hidden,2a,hidden,hidden shortest path test case (2a-7),0.03027,1.0,???/0.5 points (hidden test ungraded)
+2a-8-hidden,2a,hidden,hidden shortest path test case (2a-8),0.028642,1.0,???/0.5 points (hidden test ungraded)
+2b-custom,2b,custom,customized shortest path through Stanford,0.548285,10.0,0/0 points
+3a-1-basic,3a,basic,shortest path on small grid with 1 waypoint,0.000334,3.0,0.5/0.5 points
+3a-2-basic,3a,basic,shortest path on medium grid with 2 waypoints,0.013184,3.0,0.5/0.5 points
+3a-3-basic,3a,basic,shortest path with 3 waypoints and some locations covering multiple waypoints,8.8e-05,3.0,0.5/0.5 points
+3a-4-basic,3a,basic,shortest path with 3 waypoints and start location covering some waypoints,5.4e-05,3.0,0.5/0.5 points
+3a-5-hidden,3a,hidden,shortest path with 4 waypoints and multiple end locations,1.010549,3.0,???/1 points (hidden test ungraded)
+3a-6-basic,3a,basic,basic waypoints test case (3a-4),0.042956,3.0,0.5/0.5 points
+3a-7-basic,3a,basic,basic waypoints test case (3a-5),0.554623,3.0,0.5/0.5 points
+3a-8-basic,3a,basic,basic waypoints test case (3a-6),1.017807,3.0,1/1 points
+3a-9-hidden,3a,hidden,hidden waypoints test case (3a-7),0.540704,3.0,???/0.5 points (hidden test ungraded)
+3a-10-hidden,3a,hidden,hidden waypoints test case (3a-8),0.582396,3.0,???/0.5 points (hidden test ungraded)
+3a-11-hidden,3a,hidden,hidden waypoints test case (3a-9),1.409103,5.0,???/1 points (hidden test ungraded)
+3c-custom,3c,custom,customized shortest path with waypoints through Stanford,0.642579,10.0,0/0 points
+4a-1-basic,4a,basic,A* shortest path on small grid,0.00026,1.0,1/1 points
+4a-2-basic,4a,basic,A* shortest path with multiple end locations,0.007323,1.0,1/1 points
+4a-3-basic,4a,basic,A* with nontrivial heuristic on Stanford map,0.032646,2.0,1/1 points
+4a-4-hidden,4a,hidden,A* shortest path with larger grid,0.146922,2.0,???/2 points (hidden test ungraded)
+4b-heuristic-1-basic,4b,basic,basic straight line heuristic unit test,0.000178,1.0,0.5/0.5 points
+4b-heuristic-2-hidden,4b,hidden,hidden straight line heuristic unit test,0.061964,1.0,???/0.5 points (hidden test ungraded)
+4b-astar-1-basic,4b,basic,basic straight line heuristic A* on Stanford map (4b-astar-1),0.001896,2.0,0.5/0.5 points
+4b-astar-2-basic,4b,basic,basic straight line heuristic A* on Stanford map (4b-astar-2),0.021775,2.0,1/1 points
+4b-astar-3-hidden,4b,hidden,hidden straight line heuristic A* on Stanford map (4b-astar-3),0.007928,2.0,???/0.5 points (hidden test ungraded)
+4b-astar-4-hidden,4b,hidden,hidden straight line heuristic A* on Stanford map (4b-astar-4),0.012255,2.0,???/1 points (hidden test ungraded)
+4c-heuristic-1-basic,4c,basic,basic no waypoints heuristic unit test,0.04275,2.0,1/1 points
+4c-heuristic-1-hidden,4c,hidden,hidden no waypoints heuristic unit test w/ multiple end locations,0.043338,2.0,???/1 points (hidden test ungraded)
+4c-astar-1-basic,4c,basic,basic no waypoints heuristic A* on Stanford map (4c-astar-1),0.472229,2.0,1.5/1.5 points
+4c-astar-2-basic,4c,basic,basic no waypoints heuristic A* on Stanford map (4c-astar-2),0.031436,2.0,1.5/1.5 points
+4c-astar-3-hidden,4c,hidden,hidden no waypoints heuristic A* on Stanford map (4c-astar-3),1.149158,10.0,???/3 points (hidden test ungraded)

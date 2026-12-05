@@ -1,0 +1,7 @@
+{
+  "best_val_pat_acc": 1.0,
+  "test_loss": 0.5005438087882936,
+  "test_img_acc": 0.7737909516380655,
+  "test_pat_acc": 0.7692307692307693,
+  "epochs_run": 13
+}

@@ -1,0 +1,148 @@
+{
+  "checkpoint": "/mnt/d/Project_CT223H_N\u1ec1n t\u1ea3ng tr\u00ed tu\u1ec7 nh\u00e2n t\u1ea1o/breakhis/models/resnet50_binary_all/best.pt",
+  "split": "test",
+  "image_level": {
+    "accuracy": 0.7886115444617785,
+    "macro_f1": 0.7325373088367187,
+    "per_class": {
+      "benign": {
+        "precision": 0.4764044943820225,
+        "recall": 0.848,
+        "f1-score": 0.6100719424460431,
+        "support": 250.0
+      },
+      "malignant": {
+        "precision": 0.954599761051374,
+        "recall": 0.7742248062015504,
+        "f1-score": 0.8550026752273944,
+        "support": 1032.0
+      },
+      "accuracy": 0.7886115444617785,
+      "macro avg": {
+        "precision": 0.7155021277166982,
+        "recall": 0.8111124031007753,
+        "f1-score": 0.7325373088367187,
+        "support": 1282.0
+      },
+      "weighted avg": {
+        "precision": 0.8613479539785676,
+        "recall": 0.7886115444617785,
+        "f1-score": 0.8072392717988938,
+        "support": 1282.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        212,
+        38
+      ],
+      [
+        233,
+        799
+      ]
+    ],
+    "classes": [
+      "benign",
+      "malignant"
+    ]
+  },
+  "patient_level": {
+    "n_patients": 13,
+    "accuracy": 0.8461538461538461,
+    "macro_f1": 0.8194444444444444,
+    "per_class": {
+      "benign": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1-score": 0.75,
+        "support": 3.0
+      },
+      "malignant": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.8888888888888888,
+        "support": 10.0
+      },
+      "accuracy": 0.8461538461538461,
+      "macro avg": {
+        "precision": 0.8,
+        "recall": 0.9,
+        "f1-score": 0.8194444444444444,
+        "support": 13.0
+      },
+      "weighted avg": {
+        "precision": 0.9076923076923078,
+        "recall": 0.8461538461538461,
+        "f1-score": 0.8568376068376069,
+        "support": 13.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        8
+      ]
+    ],
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "patient_ids": [
+      "14-10147",
+      "14-11951",
+      "14-13412",
+      "14-13418DE",
+      "14-14946",
+      "14-15572",
+      "14-16184CD",
+      "14-16196",
+      "14-16336",
+      "14-16456",
+      "14-21978AB",
+      "14-29960CD",
+      "14-4364"
+    ]
+  },
+  "per_magnification": [
+    {
+      "magnification": 40,
+      "n_images": 323,
+      "n_patients": 13,
+      "image_acc": 0.739938080495356,
+      "image_macro_f1": 0.6787135278514589,
+      "patient_acc": 0.7692307692307693,
+      "patient_macro_f1": 0.706766917293233
+    },
+    {
+      "magnification": 100,
+      "n_images": 337,
+      "n_patients": 13,
+      "image_acc": 0.8486646884272997,
+      "image_macro_f1": 0.8031835098768967,
+      "patient_acc": 0.8461538461538461,
+      "patient_macro_f1": 0.8194444444444444
+    },
+    {
+      "magnification": 200,
+      "n_images": 346,
+      "n_patients": 13,
+      "image_acc": 0.791907514450867,
+      "image_macro_f1": 0.7192697768762677,
+      "patient_acc": 0.9230769230769231,
+      "patient_macro_f1": 0.9022556390977443
+    },
+    {
+      "magnification": 400,
+      "n_images": 276,
+      "n_patients": 13,
+      "image_acc": 0.7681159420289855,
+      "image_macro_f1": 0.7261904761904763,
+      "patient_acc": 0.8461538461538461,
+      "patient_macro_f1": 0.8194444444444444
+    }
+  ]
+}

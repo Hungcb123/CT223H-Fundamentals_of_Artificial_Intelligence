@@ -38,7 +38,7 @@ def train_transform(
         A.LongestMaxSize(max_size=int(input_size * 1.15)),
         A.PadIfNeeded(min_height=int(input_size * 1.15),
                       min_width=int(input_size * 1.15),
-                      border_mode=0, value=255),
+                      border_mode=0),
         A.RandomCrop(height=input_size, width=input_size),
         A.HorizontalFlip(p=0.5),
         A.VerticalFlip(p=0.5),
@@ -60,7 +60,7 @@ def eval_transform(
     return A.Compose([
         A.LongestMaxSize(max_size=input_size),
         A.PadIfNeeded(min_height=input_size, min_width=input_size,
-                      border_mode=0, value=255),
+                      border_mode=0),
         A.CenterCrop(height=input_size, width=input_size),
         A.Normalize(mean=mean, std=std),
         ToTensorV2(),

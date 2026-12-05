@@ -1,0 +1,10 @@
+model,paper,publication
+ResNet-50,Deep Residual Learning for Image Recognition [2],arXiv 2015; CVPR 2016
+ConvNeXt-Tiny,A ConvNet for the 2020s [3],CVPR 2022
+CAFormer-S18,MetaFormer Baselines for Vision [4],arXiv 2022; TPAMI 2024
+EVA02-Tiny,EVA-02: A Visual Representation for Neon Genesis [5],arXiv 2023; Image and Vision Computing 2024
+Swin-Tiny,Swin Transformer: Hierarchical Vision Transformer using Shifted Windows [6],ICCV 2021
+DeiT III-Small,DeiT III: Revenge of the ViT [7],ECCV 2022
+MaxViT-Tiny,MaxViT: Multi-Axis Vision Transformer [8],ECCV 2022
+ConvNeXt V2-Tiny,ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders [9],CVPR 2023
+MobileNetV4-Medium,MobileNetV4: Universal Models for the Mobile Ecosystem [10],ECCV 2024

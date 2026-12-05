@@ -129,7 +129,12 @@ def plotMap(cityMap: CityMap, path: List[str], waypointTags: List[str], mapName:
     fig.update_layout(
         geo=dict(projection_scale=20000, center=dict(lat=lat[midIdx], lon=lon[midIdx]))
     )
-    fig.show()
+    fig.write_html("path.html")
+    print("Saved visualization map to path.html (you can open this in your browser!)")
+    try:
+        fig.show()
+    except Exception:
+        pass
 
 
 if __name__ == "__main__":

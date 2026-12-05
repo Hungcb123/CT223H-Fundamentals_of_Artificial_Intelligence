@@ -35,3 +35,5 @@ data/
 breakhis/models/
 models/
 results/
+*.pt
+*.pth

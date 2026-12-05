@@ -1,0 +1,9 @@
+{
+  "best_val_pat_acc": 1.0,
+  "test_loss": 0.5390096756973988,
+  "test_img_acc": 0.7238689547581904,
+  "test_pat_acc": 0.8461538461538461,
+  "epochs_run": 20,
+  "strategy": "gradual_unfreezing",
+  "unfreeze_every": 4
+}
